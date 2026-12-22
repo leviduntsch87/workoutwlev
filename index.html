@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Workout🔥🔥🔥</title>
-<meta name="claude:search" content="A daily health and training app with five tabs. Today logs sleep, supplements, meditation, stress, energy and body weight. Train is a five-day gym split with sprints, logged weights and a 52-week plan. Supps is an editable supplement plan with doses and cautions, Mind is a paced breathing timer, and Trends shows charts, patterns and past days. Similar to a habit tracker, workout log or wellness journal.">
+<meta name="claude:search" content="A daily health and training app with five tabs. Today logs sleep, supplements, meditation, stress, energy and body weight. Train is a five-day gym split with sprints, logged weights and a 52-week plan. Supps is an editable supplement plan with doses and cautions, Mind is a paced breathing timer, and Stats shows health charts, patterns and past days beside separate workout stats. Similar to a habit tracker, workout log or wellness journal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -47,46 +47,47 @@ button{font:inherit;color:inherit}
 .rate div{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:4px}
 .rate button{min-height:44px;border-radius:9px;border:1px solid var(--line);background:var(--bg);font:700 19px "Barlow Condensed";cursor:pointer}
 .rate button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.sup{padding:0}.when{font-size:14px;font-weight:600;color:var(--mute);margin:8px 0 0}
+.more>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;list-style:none;font-weight:600;color:var(--mute)}.more>summary::-webkit-details-marker{display:none}.more>summary::after{content:"+";font-size:22px}.more[open]>summary::after{content:"–"}.box.more{padding:4px 14px}.box.more[open]{padding-bottom:14px}
+.sup{padding:0}.sn{margin:0 8px 8px 48px;font-size:14px}.sn.cau{color:var(--red)}.when{font-size:14px;font-weight:600;color:var(--mute);margin:8px 0 0}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.btns .btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
 .go{background:var(--red)!important;border-color:var(--red)!important;color:#fff!important}
 </style>
-<nav class="nav" aria-label="App sections"><a href="#today" aria-current="page">Today</a><a href="#train">Train</a><a href="#supplements">Supps</a><a href="#mind">Mind</a><a href="#trends">Trends</a></nav>
+<nav class="nav" aria-label="App sections"><a href="#today" aria-current="page">Today</a><a href="#train">Train</a><a href="#supplements">Supps</a><a href="#mind">Mind</a><a href="#stats">Stats</a></nav>
 
 <div class="view" id="v-today">
   <div class="dnav"><h1 id="t-title">Today</h1><button class="ib" id="t-prev" type="button" aria-label="Previous day">‹</button><button class="ib" id="t-next" type="button" aria-label="Next day">›</button></div>
   <div class="wk" id="t-sub"></div>
   <div class="five" id="t-five"></div>
-  <section class="box"><div class="bh"><h2>Sleep</h2><span id="t-slh">Night before</span></div>
+  <section class="box"><div class="bh"><h2>Sleep</h2><span id="t-slh"></span></div>
     <div class="g2"><label class="f">Bed<input type="time" id="t-bd"></label><label class="f">Wake<input type="time" id="t-wk"></label><label class="f" style="grid-column:1/-1">Hours slept<input type="number" id="t-sl" inputmode="decimal" min="0" max="24" step="0.25"></label></div>
     <div class="rate"><span><b>Sleep quality</b><i>1 poor, 5 great</i></span><div data-r="q" role="group" aria-label="Sleep quality"></div></div></section>
   <section class="box"><div class="bh"><h2>Training</h2><span id="t-trs"></span></div><div id="t-tr"></div><div class="btns"><a class="btn" href="#train">Open workout</a></div></section>
   <section class="box"><div class="bh"><h2>Supplements</h2><span id="t-sus"></span></div><div id="t-su"></div></section>
-  <section class="box"><div class="bh"><h2>Mind</h2><span>Daily goal: 10 min</span></div>
-    <label class="f">Minutes meditated<input type="number" id="t-m" inputmode="numeric" min="0" max="600" step="1"></label>
-    <div class="btns"><a class="btn go" href="#mind">Start a session</a></div>
-    <div class="rate"><span><b>Stress</b><i>1 calm, 5 very stressed</i></span><div data-r="st" role="group" aria-label="Stress"></div></div>
-    <div class="rate"><span><b>Energy</b><i>1 drained, 5 strong</i></span><div data-r="en" role="group" aria-label="Energy"></div></div></section>
-  <section class="box"><div class="bh"><h2>Body and notes</h2><span>Optional</span></div>
-    <div class="g2"><label class="f">Body weight (lb)<input type="number" id="t-wt" inputmode="decimal" min="0" max="1000" step="0.1"></label><label class="f">Resting heart rate<input type="number" id="t-hr" inputmode="numeric" min="0" max="250"></label></div>
-    <label class="f" style="margin-top:8px">Note<textarea id="t-nt" rows="2" maxlength="500"></textarea></label></section>
+  <section class="box"><div class="bh"><h2>Mind</h2></div>
+    <div class="g2" style="align-items:end"><label class="f">Minutes meditated<input type="number" id="t-m" inputmode="numeric" min="0" max="600" step="1"></label><a class="btn go" href="#mind" style="display:grid;place-items:center;text-decoration:none">Start</a></div>
+    <div class="rate"><span><b>Stress</b><i>1 calm, 5 high</i></span><div data-r="st" role="group" aria-label="Stress"></div></div></section>
+  <details class="box more"><summary>More to log (optional)</summary>
+    <div class="rate"><span><b>Energy</b><i>1 low, 5 strong</i></span><div data-r="en" role="group" aria-label="Energy"></div></div>
+    <div class="g2" style="margin-top:12px"><label class="f">Body weight (lb)<input type="number" id="t-wt" inputmode="decimal" min="0" max="1000" step="0.1"></label><label class="f">Resting heart rate<input type="number" id="t-hr" inputmode="numeric" min="0" max="250"></label></div>
+    <label class="f" style="margin-top:8px">Note<textarea id="t-nt" rows="2" maxlength="500"></textarea></label></details>
   <p class="note" id="t-sync">Saved on this device</p>
 </div>
 
 <style>
+.gd h4{margin:12px 0 2px;font:600 15px Barlow,sans-serif}.gd p{margin:0}.gd ul{padding:0 0 0 20px;list-style:disc}.gd ul li{padding:3px 0}.sc .hw{margin:10px 0 2px}.sc .hp{margin:8px 0 4px}
 .sc{border-top:1px solid var(--line);padding:12px 0}.sc:first-of-type{border:0}
 .sc header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
-.sc h3{font-size:22px}.sc p{margin:6px 0 0;font-size:15px}.sc .cau{color:var(--red);font-weight:500}
+.sc h3{font-size:22px}.sc p{margin:6px 0 0;font-size:15px}.sc header p{margin:2px 0 0;color:var(--mute)}.gd .cau{color:var(--red)}.sc .cau{color:var(--red);font-weight:500}
 .sw{min-width:74px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer}.sw[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:light-dark(#fff,#10231a)}
 .sc .f{margin-top:8px}.tl{margin:0;padding-left:18px;font-size:15px;list-style:disc}.tl li{padding:4px 0}
 </style>
 <div class="view" id="v-supplements" hidden>
   <h1>Supplements</h1>
-  <p class="wk">Four basics are on. Turn anything on or off, and set the dose to match your label.</p>
-  <section class="box" style="border-color:var(--red)"><h2>Check first</h2><p style="margin:6px 0 0;font-size:15px">This plan is general information for healthy adults, not medical advice. Ask a doctor or pharmacist before starting if you take any medicine, are pregnant or breastfeeding, are under 18, or have a kidney, liver, thyroid or heart condition.</p></section>
-  <section class="box" id="s-list"></section>
-  <section class="box"><h2>Add your own</h2><form id="s-form"><div class="g2" style="margin-top:8px"><label class="f">Name<input id="s-n" maxlength="60" required></label><label class="f">Dose<input id="s-d" maxlength="60"></label></div><label class="f" style="margin-top:8px">When<select id="s-w"><option value="am">Morning, with food</option><option value="wo">Around your workout</option><option value="pm">Evening</option></select></label><div class="btns"><button class="btn">Add supplement</button></div></form></section>
-  <section class="box"><h2>Skip these</h2><ul class="tl"><li>“Cortisol blockers” and testosterone boosters. NIH found no strength or hormone effect from tribulus and no performance benefit for men from DHEA.</li><li>Proprietary blends, which hide how much of each ingredient you get.</li><li>Pure powdered caffeine. A small measuring error can be fatal.</li></ul><p class="note">Look for NSF Certified for Sport or Informed Sport on the label. Add one new supplement at a time, about two weeks apart, so you can tell what each one does.</p><p class="note">Doses and limits for creatine, caffeine, protein, magnesium, vitamin D and ashwagandha: NIH Office of Dietary Supplements fact sheets.</p></section>
+  <p class="wk">General info for healthy adults. If you're under 18, take any medicine, are pregnant, or have a health condition, ask a doctor or pharmacist first.</p>
+  <section class="box"><div class="bh"><h2>Today's checklist</h2><span id="s-cnt"></span></div><div id="s-list"></div></section>
+  <details class="box more"><summary>Add from the guide</summary><div id="s-off"></div></details>
+  <details class="box more"><summary>Add your own</summary><form id="s-form"><div class="g2" style="margin-top:8px"><label class="f">Name<input id="s-n" maxlength="60" required></label><label class="f">Dose<input id="s-d" maxlength="60"></label></div><label class="f" style="margin-top:8px">When<select id="s-w"><option value="am">Morning, with food</option><option value="wo">Around your workout</option><option value="pm">Evening</option></select></label><div class="btns"><button class="btn">Add supplement</button></div></form></details>
+  <details class="box more"><summary>What to avoid</summary><ul class="tl"><li>“Cortisol blockers” and testosterone boosters. NIH found no strength or hormone effect from tribulus and no performance benefit for men from DHEA.</li><li>Proprietary blends, which hide how much of each ingredient you get.</li><li>Pure powdered caffeine. A small measuring error can be fatal.</li></ul><p class="note">Look for NSF Certified for Sport or Informed Sport on the label. Add one new supplement at a time, about two weeks apart, so you can tell what each one does.</p><p class="note">Doses and limits for creatine, caffeine, magnesium, vitamin D and omega-3: NIH Office of Dietary Supplements fact sheets.</p></details>
 </div>
 
 <style>
@@ -101,7 +102,7 @@ button{font:inherit;color:inherit}
     <div class="dur" id="m-dur" role="group" aria-label="Session length"></div>
     <div class="btns"><button class="btn go" id="m-go" type="button">Start</button></div>
     <p class="note" id="m-msg" aria-live="polite">Breathe in for 4 seconds, out for 6. If you feel lightheaded, stop and breathe normally.</p></section>
-  <section class="box"><h2>Keep everyday stress down</h2><ul class="tl"><li><b>Sleep first:</b> 7 hours or more, with the same wake time every day.</li><li><b>Caffeine early:</b> none after noon.</li><li><b>Eat enough:</b> hard training on too little food adds stress.</li><li><b>Respect rest:</b> take Sundays off and keep deload weeks light.</li><li><b>Get outside:</b> a 10-minute walk in daylight, ideally in the morning.</li></ul><p class="note">This app tracks how stressed you feel. It can't measure cortisol; only a lab test can. Cortisol also rises normally each morning and during hard workouts, so the aim is good recovery, not the lowest number. If stress stays high for weeks, talk to a doctor.</p></section>
+  <details class="box more"><summary>Tips to lower stress</summary><ul class="tl"><li><b>Sleep first:</b> 7 hours or more, with the same wake time every day.</li><li><b>Caffeine early:</b> none after noon.</li><li><b>Eat enough:</b> hard training on too little food adds stress.</li><li><b>Respect rest:</b> take Sundays off and keep deload weeks light.</li><li><b>Get outside:</b> a 10-minute walk in daylight, ideally in the morning.</li></ul><p class="note">This app tracks how stressed you feel. It can't measure cortisol; only a lab test can. Cortisol also rises normally each morning and during hard workouts, so the aim is good recovery, not the lowest number. If stress stays high for weeks, talk to a doctor.</p></details>
 </div>
 
 <style>
@@ -110,13 +111,69 @@ button{font:inherit;color:inherit}
 .cx{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
 .hrow{display:grid;grid-template-columns:78px minmax(0,1fr) 20px;gap:8px;align-items:center;width:100%;min-height:52px;padding:8px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left;cursor:pointer;font-size:14px}.hrow b{font-size:15px}
 </style>
-<div class="view" id="v-trends" hidden>
-  <h1>Trends</h1>
+<div class="view" id="v-stats" hidden>
+  <h1>Stats</h1>
+  <div class="rng" id="k-seg" role="group" aria-label="Which stats"><button type="button" id="k-h" aria-pressed="true">Health</button><button type="button" id="k-s" aria-pressed="false">Sleep</button><button type="button" id="k-w" aria-pressed="false">Workouts</button></div>
   <div class="rng" id="r-rng" role="group" aria-label="Range"></div>
+  <div id="k-sleep" hidden>
+  <div class="stats" id="z-stats"></div>
+  <div id="z-charts"></div>
+  <section class="box"><h2>Recent nights</h2><p class="note">Tap a night to open or fix it.</p><div id="z-hist"></div></section>
+  </div>
+  <div id="k-work" hidden>
+<style>
+.an{margin-top:12px}
+.an h3{font-size:28px;margin-bottom:10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.st b{display:block;font:700 clamp(28px,6vw,36px)/1 "Barlow Condensed";font-variant-numeric:tabular-nums}
+.st span{font-size:14px;color:var(--mute)}
+.hist{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px}
+.hist h4{margin:0 0 10px;font:600 17px Barlow}
+.cols{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;align-items:end;height:150px}
+.col{display:flex;flex-direction:column;justify-content:flex-end;height:100%;gap:2px}
+.col i{display:block;border-radius:4px}
+.col .d{background:var(--ok)}.col .s{background:var(--skip)}
+.col.cur .d{background:var(--red)}
+.xl{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:6px;font-size:13px;color:var(--mute);text-align:center;white-space:nowrap}
+.xl span:nth-child(odd){visibility:visible}
+@media(max-width:420px){.xl span:nth-child(even){visibility:hidden}}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:10px}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.facts{margin:10px 0 0;padding:0;font-size:15px}
+.facts li{padding:6px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+.facts li b{font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+<section class="an" aria-labelledby="anh">
+  <h3 id="anh" hidden>Workout stats</h3>
+  <div class="stats" id="stats"></div>
+  <div class="hist">
+    <h4>Workouts per week · last 8 weeks</h4>
+    <div class="cols" id="cols"></div>
+    <div class="xl" id="xl"></div>
+    <div class="lg"><span><i style="background:var(--ok)"></i>Done</span><span><i style="background:var(--skip)"></i>Skipped</span><span><i style="background:var(--red)"></i>This week</span></div>
+  </div>
+  <ul class="facts" id="facts"></ul>
+  <style>
+  .lt{display:grid;grid-template-columns:minmax(0,1fr) 48px 72px 76px;gap:8px;align-items:center;font-size:15px}
+  .lt .h{font-size:13px;color:var(--mute)}
+  .lt b{font-variant-numeric:tabular-nums}
+  .lt small{display:block;color:var(--ok);font-weight:600}
+  #lifts input{width:76px}
+  </style>
+  <div class="hist">
+    <h4>Main lifts · this year (lb)</h4>
+    <div class="lt" id="lifts"></div>
+    <p class="note">Start and Best come from the weights you log on the main lifts. Set a goal for the year and check each quarter whether you're on pace.</p>
+  </div>
+</section>
+  </div>
+  <div id="k-health">
   <div class="stats" id="r-stats"></div>
   <div id="r-charts"></div>
   <section class="box"><h2>What goes together</h2><ul class="tl" id="r-ins" style="margin-top:6px"></ul><p class="note">These are patterns in your own log, not proof that one thing causes another.</p></section>
   <section class="box"><h2>Past days</h2><p class="note">Tap a day to open or fix it.</p><div id="r-hist"></div><div class="btns"><button class="btn" id="r-more" type="button">Show more</button></div></section>
+  </div>
 </div>
 
 <div class="view" id="v-train" hidden>
@@ -158,11 +215,13 @@ button{font:inherit;color:inherit}
 <section class="plan" aria-labelledby="plh">
   <div class="ph"><h2 id="plh">Year plan</h2><span class="pw" id="pw"></span></div>
   <div class="ptip" id="pnow"></div>
+  <details class="more"><summary>See the full year</summary>
   <div class="strip" id="strip" aria-hidden="true"></div>
   <div class="ql" aria-hidden="true"><span>Q1</span><span>Q2</span><span>Q3</span><span>Q4</span></div>
   <div class="lg"><span><i style="background:var(--blue)"></i>Build</span><span><i style="background:var(--red)"></i>Strength</span><span><i style="background:var(--gold)"></i>Peak</span><span><i style="background:var(--skip)"></i>Deload</span></div>
   <p class="ptip" id="ptip"></p>
   <div class="pset"><span id="pstart"></span><button class="lnk" id="pchg" type="button">Change start</button><input type="date" id="pdate" hidden aria-label="Plan start date"></div>
+  </details>
 </section>
 
 <style>
@@ -201,55 +260,10 @@ li input:checked~.ex{color:var(--mute);text-decoration:line-through}
 .sk{border-top:1px solid var(--line);padding:10px 8px 2px;display:flex;justify-content:flex-end}
 .skb{min-height:44px;padding:0 16px;border-radius:10px;border:1px dashed var(--skip);background:transparent;cursor:pointer;font-weight:600;color:var(--mute)}
 .day.skip .skb{border-style:solid;background:var(--skip);color:#fff}
+#days ul>li:not(.sk){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start}#days ul>li:not(.sk)>label,#days .hp{grid-column:1/-1}#days .wt>span:first-child{display:none}#days .wt{gap:6px;line-height:1.25}#days .wt input{width:68px;flex:none}#days .wt>span:nth-of-type(2){flex:1}#days .wl{flex-basis:100%}#days .wl:empty{display:none}#days .hw{grid-column:2;margin:2px 8px 10px 0}#days .hp{margin-top:2px}
 </style>
 <main id="days"></main>
 
-<style>
-.an{margin-top:28px}
-.an h3{font-size:28px;margin-bottom:10px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-.st{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.st b{display:block;font:700 clamp(28px,6vw,36px)/1 "Barlow Condensed";font-variant-numeric:tabular-nums}
-.st span{font-size:14px;color:var(--mute)}
-.hist{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px}
-.hist h4{margin:0 0 10px;font:600 17px Barlow}
-.cols{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;align-items:end;height:150px}
-.col{display:flex;flex-direction:column;justify-content:flex-end;height:100%;gap:2px}
-.col i{display:block;border-radius:4px}
-.col .d{background:var(--ok)}.col .s{background:var(--skip)}
-.col.cur .d{background:var(--red)}
-.xl{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:6px;font-size:13px;color:var(--mute);text-align:center;white-space:nowrap}
-.xl span:nth-child(odd){visibility:visible}
-@media(max-width:420px){.xl span:nth-child(even){visibility:hidden}}
-.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:10px}
-.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
-.facts{margin:10px 0 0;padding:0;font-size:15px}
-.facts li{padding:6px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
-.facts li b{font-variant-numeric:tabular-nums;white-space:nowrap}
-</style>
-<section class="an" aria-labelledby="anh">
-  <h3 id="anh">Your numbers</h3>
-  <div class="stats" id="stats"></div>
-  <div class="hist">
-    <h4>Workouts per week · last 8 weeks</h4>
-    <div class="cols" id="cols"></div>
-    <div class="xl" id="xl"></div>
-    <div class="lg"><span><i style="background:var(--ok)"></i>Done</span><span><i style="background:var(--skip)"></i>Skipped</span><span><i style="background:var(--red)"></i>This week</span></div>
-  </div>
-  <ul class="facts" id="facts"></ul>
-  <style>
-  .lt{display:grid;grid-template-columns:minmax(0,1fr) 48px 72px 76px;gap:8px;align-items:center;font-size:15px}
-  .lt .h{font-size:13px;color:var(--mute)}
-  .lt b{font-variant-numeric:tabular-nums}
-  .lt small{display:block;color:var(--ok);font-weight:600}
-  .lt input{width:76px}
-  </style>
-  <div class="hist">
-    <h4>Main lifts · this year (lb)</h4>
-    <div class="lt" id="lifts"></div>
-    <p class="note">Start and Best come from the weights you log on the main lifts. Set a goal for the year and check each quarter whether you're on pace.</p>
-  </div>
-</section>
 
 <style>
 .foot{margin-top:28px}
@@ -264,9 +278,9 @@ li input:checked~.ex{color:var(--mute);text-decoration:line-through}
 .red{background:var(--red);color:#fff;border-color:var(--red)}
 </style>
 <section class="foot">
-  <h3>Stay lean while you grow</h3>
+  <details class="box more"><summary>Training tips</summary>
   <ul>
-    <li><b>Year plan:</b> each quarter is 4 weeks Build (4×10) → 4 weeks Strength (5×5) → 4 weeks Peak (5×3) → 1 lighter Deload week. Only the main lifts change sets and reps. Log the weight you use on every lift — a lift can't be ticked off until its weight is in. Start each new quarter about 5% heavier than the last.</li>
+    <li><b>Year plan:</b> each quarter is 4 weeks Build (4×10) → 4 weeks Strength (5×5) → 4 weeks Peak (5×3) → 1 lighter Deload week. Only the main lifts change sets and reps. Logging your weight is optional, but it's how you see progress. Start each new quarter about 5% heavier than the last.</li>
     <li><b>Overload:</b> once you hit every rep on every set with good form, add weight next time (about 5 lb upper, 10 lb lower).</li>
     <li><b>Sprints:</b> Wednesday and Saturday, never on leg days, so your legs are fresh for squats and deadlifts. Sprint all-out but stop the session if your speed drops off a lot; quality beats rounds. On the treadmill, straddle the belt between sprints — don't jump on and off a moving belt. The bike is the safer pick if your hamstrings feel tight.</li>
     <li><b>Calories:</b> maintenance to +200–300 a day; a big surplus adds fat.</li>
@@ -277,7 +291,7 @@ li input:checked~.ex{color:var(--mute);text-decoration:line-through}
     <li><b>Planet Fitness:</b> equipment varies by club. If a machine is missing or taken, swap in the dumbbell or cable version. Dumbbells usually top out around 60–75 lb, so when one gets easy, slow the lowering to 3 seconds or move to the machine version.</li>
     <li><b>Keep it to an hour:</b> superset the arm and ab moves (back to back, then rest) and don't rest longer than listed.</li>
     <li><b>Skipped a day?</b> Tap "Mark skipped" on it and just pick up with the next one — don't try to cram two days together.</li>
-  </ul>
+  </ul></details>
   <div class="row">
     <button class="btn" id="clr">Clear this week</button>
     <span id="ask"><span>Untick everything this week?</span><button class="btn red" id="yes">Clear</button><button class="btn" id="no">Cancel</button></span>
@@ -389,7 +403,7 @@ const PH={build:{n:'Build',c:'var(--blue)',main:'4×10',tip:'Muscle block: moder
  del:{n:'Deload',c:'var(--skip)',main:'3×8 light',tip:'Recovery week: about 60% of your usual weights and fewer sets. Let your body catch up before the next quarter.'}};
 const MAIN=new Set(['Smith machine bench press','Seated row machine','Smith machine squat','Smith machine Romanian deadlift','Leg press']);
 const MAINS=[];DAYS.forEach(d=>d.items.forEach((it,i)=>{if(MAIN.has(it[0]))MAINS.push([d,i])}));
-// Every lift that uses weight needs one logged before it can be ticked.
+// Lifts that use weight show a field for it; filling it in is optional.
 const NOWT=/^(Warm-up|Cool-down|Drills|Build-ups|Sprint|Easy incline|Stretching|Plank|Side plank|Push-ups|Captain|Full rest)/;
 const wtd=n=>!NOWT.test(n);
 // What the logged number means, so it's never ambiguous.
@@ -538,7 +552,6 @@ function changed(){dirty=true;saveLocal();render();clearTimeout(timer);timer=set
 main.addEventListener('change',e=>{const t=e.target;
   if(t.dataset&&t.dataset.w){t.closest('li').classList.remove('need');const[a,b]=t.dataset.w.split(':').map(Number);const k=key(DAYS[a],b);const W=wk();const v=parseFloat(t.value);if(v>0)W.w[k]=Math.round(v*10)/10;else delete W.w[k];changed();return}
   if(!t.dataset||t.dataset.d==null)return;const dd=DAYS[t.dataset.d],ii=+t.dataset.i,k=key(dd,ii);const W=wk();
-  if(t.checked&&wtd(dd.items[ii][0])&&!W.w[k]){t.checked=false;const li=t.closest('li');li.classList.add('need');const x=li.querySelector('[data-w]');if(x)x.focus();return}
   if(t.checked)W.c[k]=1;else delete W.c[k];changed()});
 main.addEventListener('click',e=>{const h=e.target.closest('.hw');if(!h)return;const p=h.nextElementSibling;const open=h.getAttribute('aria-expanded')!=='true';h.setAttribute('aria-expanded',open);h.textContent=open?'Hide ▴':'How to ▾';p.hidden=!open});
 main.addEventListener('click',e=>{const b=e.target.closest('.skb');if(!b)return;const W=wk();if(W.s[b.dataset.s])delete W.s[b.dataset.s];else W.s[b.dataset.s]=1;changed()});
@@ -579,13 +592,12 @@ document.getElementById('lifts').addEventListener('change',e=>{const k=e.target.
 const $=i=>document.getElementById(i);
 const put=(el,h)=>{if(el._h===h)return;const f=el.contains(document.activeElement)&&document.activeElement.id;el._h=h;el.innerHTML=h;if(f&&$(f))$(f).focus()};
 const SUPS=[
- {id:'creatine',n:'Creatine monohydrate',d:'3–5 g',w:'wo',on:1,why:'The best-supported choice for lifting and sprints. Take it every day, rest days included; the time of day matters little.',c:'Expect 2–4 lb of water weight in the first month. Drink plenty of water. Ask a doctor first if you have kidney problems.'},
- {id:'protein',n:'Protein powder',d:'20–40 g',w:'wo',on:1,why:'Only to fill the gap when meals miss your daily target of about 0.7–0.9 g per lb. If food covers it, tick it off.'},
- {id:'vitd',n:'Vitamin D3',d:'600–800 IU',w:'am',on:1,why:'Useful in winter or if you get little sun. A blood test shows whether you need more.',c:'Stay under 4,000 IU a day from all sources unless a doctor directs otherwise.'},
- {id:'mag',n:'Magnesium (glycinate or citrate)',d:'100–200 mg',w:'pm',on:1,why:'Covers a common diet gap. It may help sleep if you run low, but the evidence is modest.',c:'Stay at or under 350 mg a day from supplements. Avoid with kidney disease unless a doctor approves. Keep it apart from some antibiotics and bone medicines; ask your pharmacist about timing.'},
- {id:'ash',n:'Ashwagandha root extract',d:'300 mg',w:'pm',on:0,why:'The one here with trial evidence for lower stress and cortisol, usually at 300–600 mg a day for 6–8 weeks. Try sleep and meditation first.',c:'Stop by 3 months; longer use is not well studied. Rare liver injury and thyroid changes are reported. Avoid if pregnant or breastfeeding, or with liver, thyroid or hormone-sensitive prostate conditions. Check with a pharmacist if you take thyroid, diabetes, blood pressure, sedative or immune medicines. Stop and get medical help for yellow skin or eyes, or dark urine.'},
- {id:'caf',n:'Caffeine',d:'100–200 mg',w:'wo',tr:1,on:0,why:'An optional boost 15–60 minutes before training. It helps lifting and sprints less than endurance, and it can cost you sleep.',c:'None after noon. Stay under 400 mg a day, counting coffee and pre-workout. Skip it if you have a heart condition or feel anxious.'},
- {id:'omega',n:'Omega-3 fish oil',d:'Per label',w:'am',on:0,why:'Consider it if you rarely eat fish. Two fish meals a week is the better first step.',c:'Ask a doctor first if you take blood thinners or have an irregular heartbeat.'}];
+ {id:'creatine',n:'Creatine monohydrate',d:'3–5 g',w:'wo',at:'08:00',m:'with breakfast',on:1,why:'The best-supported choice for lifting and sprints. Take it every day, rest days included. The time of day matters little, so breakfast makes it easy to remember.',c:'Expect 2–4 lb of water weight in the first month. Drink plenty of water. Ask a doctor first if you have kidney problems.'},
+ {id:'vitd',n:'Vitamin D3',d:'600–800 IU',w:'am',at:'08:00',m:'with breakfast',on:1,why:'Useful in winter or if you get little sun. A blood test shows whether you need more.',c:'Stay under 4,000 IU a day from all sources unless a doctor directs otherwise.'},
+ {id:'mag',n:'Magnesium (glycinate or citrate)',d:'100–200 mg',w:'pm',at:'21:00',m:'about an hour before bed',on:1,why:'Covers a common diet gap. It may help sleep if you run low, but the evidence is modest.',c:'Stay at or under 350 mg a day from supplements. Avoid with kidney disease unless a doctor approves. Keep it apart from some antibiotics and bone medicines; ask your pharmacist about timing.'},
+ {id:'caf',n:'Caffeine',d:'100–200 mg',w:'wo',at:'09:00',m:'15–60 minutes before training',tr:1,on:0,why:'An optional boost 15–60 minutes before training. It helps lifting and sprints less than endurance, and it can cost you sleep.',c:'Adults only. None after noon. Stay under 400 mg a day, counting coffee and pre-workout. Skip it if you have a heart condition or feel anxious.'},
+ {id:'omega',n:'Omega-3 fish oil',d:'Per label',w:'am',at:'08:00',m:'with breakfast',on:1,why:'Consider it if you rarely eat fish. Two fish meals a week is the better first step.',c:'Ask a doctor first if you take blood thinners or have an irregular heartbeat.'}];
+const AT={am:'08:00',wo:'15:00',pm:'21:00'};
 const WHEN={am:'Morning, with food',wo:'Around your workout',pm:'Evening'};
 const DL='lmw-daily-v1',SL='lmw-supps-v1',TL='lmw-timer-v1';
 const num=(v,a,b)=>{v=parseFloat(v);return v>=a&&v<=b?Math.round(v*100)/100:undefined};
@@ -594,7 +606,7 @@ function cleanDay(o){const r={u:+(o&&o.u)||0};if(!o)return r;const S=(k,v)=>{if(
   S('sl',num(o.sl,0,24));S('m',num(o.m,0,600));S('wt',num(o.wt,1,1000));S('hr',num(o.hr,20,250));for(const k of['q','st','en'])S(k,num(o[k],1,5));
   for(const k of['bd','wk'])if(/^\d\d:\d\d$/.test(o[k]))r[k]=o[k];if(o.nt)r.nt=String(o.nt).slice(0,500);
   if(o.s&&typeof o.s==='object'){r.s={};for(const k in o.s)if(o.s[k])r.s[k]=1}if(o.t>0)r.t=+o.t;return r}
-function cleanSup(o){o=o||{};return{u:+o.u||0,on:Object.assign({},o.on),dose:Object.assign({},o.dose),custom:(Array.isArray(o.custom)?o.custom:[]).filter(c=>c&&c.id&&c.n).map(c=>({id:String(c.id),n:String(c.n).slice(0,60),d:String(c.d||'').slice(0,60),w:WHEN[c.w]?c.w:'am'}))}}
+function cleanSup(o){o=o||{};return{u:+o.u||0,on:Object.assign({},o.on),dose:Object.assign({},o.dose),time:Object.fromEntries(Object.entries(o.time||{}).filter(e=>/^\d\d:\d\d$/.test(e[1]))),custom:(Array.isArray(o.custom)?o.custom:[]).filter(c=>c&&c.id&&c.n).map(c=>({id:String(c.id),n:String(c.n).slice(0,60),d:String(c.d||'').slice(0,60),w:WHEN[c.w]?c.w:'am'}))}}
 const readLS=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
 const writeLS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let days={},sup=cleanSup(readLS(SL)),cur=TODAY,view='today',range=30,shown=14;
@@ -602,9 +614,12 @@ let days={},sup=cleanSup(readLS(SL)),cur=TODAY,view='today',range=30,shown=14;
 const allSup=()=>SUPS.concat(sup.custom);
 const isOn=s=>s.id in sup.on?!!sup.on[s.id]:s.on!==0;
 const doseOf=s=>sup.dose[s.id]||s.d;
+const timeOf=s=>sup.time[s.id]||s.at||AT[s.w];
+const noteOf=s=>s.m&&timeOf(s)===s.at?s.m:'';
+const t12=t=>{const[h,m]=t.split(':');return(h%12||12)+':'+m+(h<12?' AM':' PM')};
 const planOf=k=>DAYS[(parse(k).getDay()+6)%7];
 const due=k=>allSup().filter(s=>isOn(s)&&!(s.tr&&planOf(k).opt));
-const has=d=>!!d&&(['sl','q','m','st','en','wt','hr','nt'].some(k=>d[k]!==undefined)||Object.keys(d.s||{}).length>0);
+const has=d=>!!d&&(['sl','bd','wk','q','m','st','en','wt','hr','nt'].some(k=>d[k]!==undefined)||Object.keys(d.s||{}).length>0);
 const supPct=(d,k)=>{if(!d||!d.s||!d.t)return null;return Math.min(1,Object.keys(d.s).length/d.t)};
 const nice=(k,o)=>parse(k).toLocaleDateString(undefined,o||{weekday:'short',month:'short',day:'numeric'});
 function work(k){const d=planOf(k),w=ymd(monOf(parse(k))),W=log.weeks[w]||{c:{},s:{}};return{d,n:d.items.filter((_,i)=>W.c[key(d,i)]).length,s:d.opt?'rest':status(w,d)}}
@@ -638,13 +653,25 @@ function hmerge(id,data){
 }catch(e){}})();
 
 // ---- views ----
-const VIEWS=['today','train','supplements','mind','trends'];
-function show(v,top){view=VIEWS.includes(v)?v:'today';VIEWS.forEach(x=>$('v-'+x).hidden=x!==view);
+const VIEWS=['today','train','supplements','mind','stats'];
+function show(v,top){if(v==='trends')v='stats';view=VIEWS.includes(v)?v:'today';VIEWS.forEach(x=>$('v-'+x).hidden=x!==view);
   document.querySelectorAll('.nav a').forEach(a=>a.hash==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));hub();if(top)scrollTo(0,0)}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const v=a.hash.slice(1);if(!VIEWS.includes(v))return;e.preventDefault();try{history.replaceState(null,'','#'+v)}catch(_){}show(v,true)});
 addEventListener('hashchange',()=>show(location.hash.slice(1),true));
 // A new day started while the app was open: reload so every date is right.
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ymd(new Date())!==TODAY)location.reload()});
+
+// ---- how to take each one: [heading, points] ----
+const MISS='Skip it and take the next one at the usual time. Never double up.';
+const INFO={
+ creatine:{Steps:['Stir one level scoop (3–5 g) into a full glass of water, juice or a shake. Scoop sizes vary, so check the label.','Drink it soon after mixing. Warm water helps if it stays gritty.','Take it with breakfast, on rest days too. If another time already works for you, keep it.','Drink water through the day, especially when you train.'],'When it works':['About 3–4 weeks at this dose. You don\'t need a “loading phase”.'],'You may notice':['2–4 lb of water weight in the first month. That isn\'t fat.','Upset stomach or loose stools. Split the dose in two if so.'],'Missed a dose':[MISS],'Don\'t mix with':['No fixed rule with the others here. Tell your doctor you take it before a kidney blood test, since it can raise creatinine.'],'What to buy':['Plain creatine monohydrate powder. Pricier forms aren\'t proven better.']},
+ vitd:{Steps:['Take one softgel or tablet with breakfast. Food with some fat helps you absorb it.','Add up the vitamin D in your multivitamin and any other product.'],'When it works':['Blood levels change over 2–3 months. You probably won\'t feel a difference.'],'You may notice':['Usually nothing. Too much over time can cause nausea, thirst, frequent urination and high calcium.'],'Missed a dose':[MISS],'Don\'t mix with':['Orlistat, cholestyramine, steroids and some seizure medicines can interact. Ask your pharmacist.'],'What to buy':['Vitamin D3 (cholecalciferol), 600–1,000 IU. Skip high-dose pills unless a doctor prescribes them.']},
+ omega:{Steps:['Take it with breakfast. Food cuts down fishy burps.','Follow the serving on your label, and read the EPA and DHA amounts, not the total fish oil.','Stay under 5 g a day of EPA plus DHA from supplements.'],'When it works':['Slowly, over weeks to months. You probably won\'t feel a difference.'],'You may notice':['Fishy taste, heartburn, nausea or loose stools. Taking it mid-meal helps.'],'Missed a dose':[MISS],'Don\'t mix with':['Warfarin or other blood thinners, unless your doctor agrees. High doses can add to bleeding risk.','If you have a fish or shellfish allergy, ask your doctor first.'],'What to buy':['A product that lists EPA and DHA in mg and has third-party testing. Throw it out if it smells rancid. Algae oil is the plant option.']},
+ mag:{Steps:['Find the “elemental magnesium” amount on the label. That is the number to count.','Swallow the pill with a full glass of water. Mix a powder the way its label says.','Take it about an hour before bed, with a small snack if it bothers your stomach.','Stay at or under 350 mg a day from supplements, counting multivitamins, antacids and laxatives.'],'When it works':['If it helps your sleep, you should be able to tell within a few weeks.'],'You may notice':['Loose stools, most often with citrate or oxide. Lower the dose or switch to glycinate.','Stop and get help for severe weakness, trouble breathing or an irregular heartbeat.'],'Missed a dose':[MISS],'Don\'t mix with':['Tetracycline or quinolone antibiotics: take them at least 2 hours before magnesium, or 4–6 hours after it.','Bone medicines such as alendronate: keep them at least 2 hours apart.','Thyroid medicine: ask your pharmacist how far apart to take them.'],'What to buy':['Magnesium glycinate (gentler) or citrate.']},
+ caf:{Steps:['Take 100 mg 15–60 minutes before training, and only before noon.','Count coffee, tea, energy drinks and pre-workout toward 400 mg a day.'],'When it works':['Within an hour. It can stay in your body well into the evening.'],'You may notice':['Jitters, fast heartbeat, upset stomach or poor sleep. Cut back if so.','Stop and get help for chest pain or fainting.'],'Missed a dose':['Skip it. You don\'t need it to train.'],'Don\'t mix with':['Other stimulants or fat burners. Ask your pharmacist if you take any medicine.'],'What to buy':['Coffee or a 100 mg tablet. Never pure caffeine powder.']}};
+const openI=new Set();
+const guide=s=>{const I=INFO[s.id],k='s'+s.id,o=openI.has(k),on=isOn(s);return`<button type="button" class="hw" id="gi-${k}" data-gi="${k}" aria-expanded="${o}">${o?'Hide ▴':I?'How to take it ▾':'Edit ▾'}</button>${o?`<div class="hp gd">${s.why?`<p>${s.why}</p>`:''}${s.c?`<h4>Safety</h4><p class="cau">${s.c}</p>`:''}${Object.entries(I||{}).map(([h,p])=>`<h4>${h}</h4>${h==='Steps'?'<ol>':'<ul>'}${p.map(x=>`<li>${x}</li>`).join('')}${h==='Steps'?'</ol>':'</ul>'}`).join('')}${on?`<h4>Change time or dose</h4><div class="g2"><label class="f">Time<input type="time" id="tm-${esc(s.id)}" data-tm="${esc(s.id)}" value="${timeOf(s)}"></label><label class="f">My dose<input id="ds-${esc(s.id)}" data-ds="${esc(s.id)}" maxlength="60" value="${esc(doseOf(s))}"></label></div>`:''}${s.why?(on?`<button type="button" class="lnk" data-sw="${esc(s.id)}">Remove from my list</button>`:''):`<button type="button" class="lnk" data-rm="${esc(s.id)}">Remove</button>`}</div>`:''}`};
+for(const i of['v-supplements'])$(i).addEventListener('click',e=>{const b=e.target.closest('[data-gi]');if(!b)return;const k=b.dataset.gi;openI.has(k)?openI.delete(k):openI.add(k);hub()});
 
 // ---- today ----
 document.querySelectorAll('[data-r]').forEach(g=>{g.innerHTML=[1,2,3,4,5].map(n=>`<button type="button" data-n="${n}" aria-pressed="false">${n}</button>`).join('');
@@ -655,7 +682,8 @@ $('t-prev').onclick=()=>step(-1);$('t-next').onclick=()=>step(1);
 for(const f in FIELDS)$(FIELDS[f]).addEventListener('change',e=>{const v=e.target.value;saveDay(cur,d=>{if(v==='')delete d[f];else d[f]=v;
   if((f==='bd'||f==='wk')&&d.bd&&d.wk){const M=s=>s.split(':').reduce((a,b)=>a*60+ +b,0);d.sl=((M(d.wk)-M(d.bd)+1440)%1440)/60}})});
 const line=(s,k,on)=>`<li><label><input type="checkbox" id="tk-${esc(s.id)}" data-sup="${esc(s.id)}"${on?' checked':''}><span class="ex">${esc(s.n)}</span><span class="rx">${esc(doseOf(s))}</span></label></li>`;
-$('t-su').addEventListener('change',e=>{const id=e.target.dataset.sup;if(!id)return;const on=e.target.checked;saveDay(cur,d=>{d.s=d.s||{};if(on)d.s[id]=1;else delete d.s[id];d.t=due(cur).length;const ids=new Set(due(cur).map(s=>s.id));for(const k in d.s)if(!ids.has(k))delete d.s[k]})});
+const tickSup=k=>e=>{const id=e.target.dataset.sup;if(!id)return;const on=e.target.checked;saveDay(k(),d=>{d.s=d.s||{};if(on)d.s[id]=1;else delete d.s[id];const ids=new Set(due(k()).map(s=>s.id));d.t=ids.size;for(const x in d.s)if(!ids.has(x))delete d.s[x]})};
+$('t-su').addEventListener('change',tickSup(()=>cur));$('s-list').addEventListener('change',tickSup(()=>TODAY));
 function today(){
   const d=days[cur]||{},w=work(cur),L=due(cur),tk=L.filter(s=>d.s&&d.s[s.id]).length;
   const back=Math.round((parse(TODAY)-parse(cur))/864e5);
@@ -669,17 +697,21 @@ function today(){
   $('t-slh').textContent=d.sl===undefined?'Night before':d.sl>=7?'7 hours reached':'Under 7 hours';
   $('t-trs').textContent=w.s==='rest'?'Rest day':w.s==='done'?'Done':w.s==='skip'?'Skipped':w.n+' of '+w.d.items.length+' done';$('t-tr').textContent=w.d.focus;
   $('t-sus').textContent=tk+' of '+L.length;
-  put($('t-su'),L.length?Object.keys(WHEN).map(g=>{const x=L.filter(s=>s.w===g);return x.length?`<p class="when">${WHEN[g]}</p><ul class="sup">${x.map(s=>line(s,cur,d.s&&d.s[s.id])).join('')}</ul>`:''}).join(''):'<p class="note">Nothing turned on. Choose your supplements in the Supps tab.</p>');
+  put($('t-su'),L.length?[...new Set(L.map(timeOf))].sort().map(g=>{const x=L.filter(s=>timeOf(s)===g),n=x.map(noteOf).find(Boolean);return`<p class="when">${t12(g)}${n?', '+n:''}</p><ul class="sup">${x.map(s=>line(s,cur,d.s&&d.s[s.id])).join('')}</ul>`}).join(''):'<p class="note">Nothing turned on. Choose your supplements in the Supps tab.</p>');
 }
 
 // ---- supplements ----
 function supps(){
-  const cut=ymd(addD(now,-120)),ash=Object.keys(days).filter(k=>k>=cut&&days[k].s&&days[k].s.ash).length;
-  put($('s-list'),allSup().map(s=>{const on=isOn(s),my=!s.why;return`<div class="sc"><header><h3>${esc(s.n)}</h3><button type="button" class="sw" id="sw-${esc(s.id)}" data-sw="${esc(s.id)}" aria-pressed="${on}" aria-label="${esc(s.n)}">${on?'On':'Off'}</button></header><p><b>${esc(s.d)}</b> · ${WHEN[s.w]}${s.tr?' · training days only':''}</p>${my?'':`<p>${s.why}</p>`}${s.c?`<p class="cau">${s.c}</p>`:''}${s.id==='ash'&&ash?`<p><b>${ash} days taken in the last 120.${ash>=80?' Time to stop and take a break.':''}</b></p>`:''}${on?`<label class="f">My dose<input id="ds-${esc(s.id)}" data-ds="${esc(s.id)}" maxlength="60" value="${esc(doseOf(s))}"></label>`:''}${my?`<button type="button" class="lnk" data-rm="${esc(s.id)}">Remove</button>`:''}</div>`}).join(''))}
-$('s-list').addEventListener('click',e=>{const a=e.target.closest('[data-sw]'),r=e.target.closest('[data-rm]');
+  const td=days[TODAY]||{},dueIds=new Set(due(TODAY).map(s=>s.id));
+  const row=s=>{const can=dueIds.has(s.id);return`<li><label><input type="checkbox" id="ck-${esc(s.id)}" data-sup="${esc(s.id)}"${can&&td.s&&td.s[s.id]?' checked':''}${can?'':' disabled'}><span class="ex">${esc(s.n)}${can?'':' (training days only)'}</span><span class="rx">${esc(doseOf(s))}</span></label>${s.id==='caf'?'<p class="cau sn">Adults only. Read the safety notes before you take it.</p>':''}${guide(s)}</li>`};
+  const A=allSup(),L=A.filter(isOn);
+  $('s-cnt').textContent=L.filter(s=>dueIds.has(s.id)&&td.s&&td.s[s.id]).length+' of '+dueIds.size;
+  put($('s-list'),[...new Set(L.map(timeOf))].sort().map(g=>{const x=L.filter(s=>timeOf(s)===g),n=x.map(noteOf).find(Boolean);return`<p class="when">${t12(g)}${n?', '+n:''}</p><ul class="sup">${x.map(row).join('')}</ul>`}).join('')||'<p class="note">Your list is empty. Add something below.</p>');
+  put($('s-off'),A.filter(s=>!isOn(s)).map(s=>`<div class="sc"><header><div><h3>${esc(s.n)}</h3><p>${esc(doseOf(s))}</p></div><button type="button" class="btn" id="sw-${esc(s.id)}" data-sw="${esc(s.id)}" aria-label="Add ${esc(s.n)} to my list">Add</button></header>${guide(s)}</div>`).join('')||'<p class="note">Everything is on your list.</p>')}
+$('v-supplements').addEventListener('click',e=>{const a=e.target.closest('[data-sw]'),r=e.target.closest('[data-rm]');
   if(a){const s=allSup().find(x=>x.id===a.dataset.sw);const v=!isOn(s);saveSup(o=>o.on[s.id]=v)}
   if(r)saveSup(o=>o.custom=o.custom.filter(c=>c.id!==r.dataset.rm))});
-$('s-list').addEventListener('change',e=>{const id=e.target.dataset.ds;if(id)saveSup(o=>{const v=e.target.value.trim();if(v)o.dose[id]=v;else delete o.dose[id]})});
+$('v-supplements').addEventListener('change',e=>{const ti=e.target.dataset.tm;if(ti)return saveSup(o=>{if(e.target.value)o.time[ti]=e.target.value;else delete o.time[ti]});const id=e.target.dataset.ds;if(id)saveSup(o=>{const v=e.target.value.trim();if(v)o.dose[id]=v;else delete o.dose[id]})});
 $('s-form').onsubmit=e=>{e.preventDefault();const n=$('s-n').value.trim();if(!n)return;saveSup(o=>o.custom.push({id:'c'+Date.now(),n,d:$('s-d').value.trim(),w:$('s-w').value}));e.target.reset()};
 {const h=window.claude&&claude.hot,F=['s-n','s-d','s-w'];if(h&&h.snapshot)h.snapshot(()=>({f:F.map(i=>$(i).value)}));if(h&&h.ready)h.ready(d=>{if(d&&Array.isArray(d.f))F.forEach((i,j)=>{if(d.f[j])$(i).value=d.f[j]})})}
 
@@ -719,6 +751,13 @@ function trends(){
    +chart('Stress',d=>d.st,5,'var(--red)',0,v=>v.filter(x=>x<=2).length+' of '+v.length+' calm days (1–2)')
    +chart('Meditation',d=>d.m||undefined,0,'var(--gold)',10,v=>v.length+' of '+range+' days','10 min')
    +chart('Supplements taken',(d,k)=>{const p=supPct(d,k);return p===null?null:p*100},100,'var(--ok)',0,v=>Math.round(avg(v))+'% on logged days'));
+  // sleep page. Bedtimes are averaged from noon, so 11 PM and 1 AM average to midnight.
+  const mins=t=>{const[h,m]=t.split(':');return+h*60+ +m},toT=m=>{m=((Math.round(m)%1440)+1440)%1440;return t12(pad(Math.floor(m/60))+':'+pad(m%60))};
+  const bd=vals(A,d=>d.bd&&(mins(d.bd)+720)%1440),wu=vals(A,d=>d.wk&&(mins(d.wk)+720)%1440),hs=vals(A,d=>d.sl),q=vals(A,d=>d.q),ab=avg(bd);
+  const Z=[[hs.length?f1(avg(hs))+'h':'–','avg sleep'],[hs.length?hs.filter(x=>x>=7).length+'/'+hs.length:'–','nights at 7+ hours'],[ab===null?'–':toT(ab-720),'avg bedtime'],[wu.length?toT(avg(wu)-720):'–','avg wake time'],[q.length?f1(avg(q))+'/5':'–','avg quality'],[bd.length>1?'±'+Math.round(avg(bd.map(x=>Math.abs(x-ab))))+' min':'–','bedtime swing (lower is steadier)'],[hs.length?f1(Math.max(...hs))+'h':'–','longest night'],[hs.length?f1(Math.min(...hs))+'h':'–','shortest night']];
+  put($('z-stats'),Z.map(t=>`<div class="st"><b>${t[0]}</b><span>${t[1]}</span></div>`).join(''));
+  put($('z-charts'),chart('Hours slept',d=>d.sl,0,'var(--blue)',7,v=>'avg '+f1(avg(v))+' h','7 h')+chart('Sleep quality',d=>d.q,5,'var(--ok)',0,v=>v.filter(x=>x>=4).length+' of '+v.length+' good nights (4–5)'));
+  put($('z-hist'),Object.keys(days).filter(k=>k<=TODAY&&(days[k].sl!==undefined||days[k].q||days[k].bd||days[k].wk)).sort().reverse().slice(0,14).map(k=>{const d=days[k],o=[];if(d.sl!==undefined)o.push(f1(d.sl)+' h');if(d.bd&&d.wk)o.push(t12(d.bd)+' to '+t12(d.wk));if(d.q)o.push('quality '+d.q);return`<button type="button" class="hrow" data-k="${k}"><b>${nice(k,{month:'short',day:'numeric'})}</b><span>${o.join(' · ')||'Logged'}</span><span aria-hidden="true">›</span></button>`}).join('')||'<p class="note">Your nights will show up here once you log one.</p>');
   // patterns, over everything logged
   const K=Object.keys(days).filter(k=>k<=TODAY&&has(days[k])),NEED=5;
   const cmp=(test,f,keep)=>{const a=[],b=[];for(const k of K){const d=days[k];if(keep&&!keep(k,d))continue;const v=f(d,k);if(v===undefined||v===null)continue;(test(d,k)?a:b).push(v)}return[a,b]};
@@ -733,10 +772,12 @@ function trends(){
   const txt=k=>{const d=days[k]||{},w=work(k),o=[];if(d.sl!==undefined)o.push(f1(d.sl)+' h sleep');if(w.s==='done')o.push('workout done');else if(w.s==='skip')o.push('workout skipped');else if(w.s!=='rest'&&w.n)o.push(w.n+'/'+w.d.items.length+' exercises');if(d.t&&d.s)o.push(Object.keys(d.s).length+'/'+d.t+' supps');if(d.m)o.push(d.m+' min mind');if(d.st)o.push('stress '+d.st);if(d.nt)o.push('“'+esc(d.nt)+'”');return o.join(' · ')||'Logged'};
   put($('r-hist'),H.slice(0,shown).map(k=>`<button type="button" class="hrow" data-k="${k}"><b>${nice(k,{month:'short',day:'numeric'})}</b><span>${txt(k)}</span><span aria-hidden="true">›</span></button>`).join('')||'<p class="note">Your days will show up here once you log one.</p>');
 }
+const SEG={h:'k-health',s:'k-sleep',w:'k-work'};
+for(const k in SEG)$('k-'+k).onclick=()=>{for(const x in SEG){$(SEG[x]).hidden=x!==k;$('k-'+x).setAttribute('aria-pressed',x===k)}$('r-rng').hidden=k==='w'};
 $('r-rng').onclick=e=>{const b=e.target.closest('button');if(b){range=+b.dataset.n;trends()}};
 $('r-more').onclick=()=>{shown+=30;trends()};
-$('r-hist').onclick=e=>{const b=e.target.closest('[data-k]');if(b){cur=b.dataset.k;try{history.replaceState(null,'','#today')}catch(_){}show('today',true)}};
-hub=()=>{if(view==='today')today();else if(view==='supplements')supps();else if(view==='mind')mind();else if(view==='trends')trends()};
+$('r-hist').onclick=$('z-hist').onclick=e=>{const b=e.target.closest('[data-k]');if(b){cur=b.dataset.k;try{history.replaceState(null,'','#today')}catch(_){}show('today',true)}};
+hub=()=>{if(view==='today')today();else if(view==='supplements')supps();else if(view==='mind')mind();else if(view==='stats')trends()};
 if(tm&&!(tm.at>0&&tm.dur>0&&isD(tm.date)))setTm(null);
 if(tm)mind();
 show(location.hash.slice(1));
