@@ -70,7 +70,7 @@ input[type=time],input[type=date]{-webkit-appearance:none;appearance:none;min-wi
     <div class="rate"><span><b>Stress</b><i>1 calm, 5 high</i></span><div data-r="st" role="group" aria-label="Stress"></div></div></section>
   <section class="box"><div class="bh"><h2>Body</h2><span>Weekly is plenty</span></div>
     <label class="f">Weight (lb)<input type="number" id="t-wt" inputmode="decimal" min="0" max="1000" step="0.1"></label>
-    <details class="more"><summary>Measurements (inches, monthly)</summary><div class="g2"><label class="f">Chest<input type="number" id="t-ch" inputmode="decimal" min="0" max="100" step="0.25"></label><label class="f">Waist<input type="number" id="t-wa" inputmode="decimal" min="0" max="100" step="0.25"></label><label class="f">Upper arm<input type="number" id="t-ar" inputmode="decimal" min="0" max="100" step="0.25"></label><label class="f">Thigh<input type="number" id="t-th" inputmode="decimal" min="0" max="100" step="0.25"></label></div><p class="note">Same time of day, muscles relaxed, tape snug but not tight. Waist at the belly button; arm and thigh at the widest part, same side each time.</p></details></section>
+    <details class="more" open><summary>Measurements (inches)</summary><div class="g2"><label class="f">Chest<input type="number" id="t-ch" inputmode="decimal" min="0" max="100" step="0.25"></label><label class="f">Waist<input type="number" id="t-wa" inputmode="decimal" min="0" max="100" step="0.25"></label><label class="f">Upper arm<input type="number" id="t-ar" inputmode="decimal" min="0" max="100" step="0.25"></label><label class="f">Thigh<input type="number" id="t-th" inputmode="decimal" min="0" max="100" step="0.25"></label></div><p class="note">Same time of day, muscles relaxed, tape snug but not tight. Waist at the belly button; arm and thigh at the widest part, same side each time.</p></details></section>
   <details class="box more"><summary>More to log (optional)</summary>
     <div class="rate"><span><b>Energy</b><i>1 low, 5 strong</i></span><div data-r="en" role="group" aria-label="Energy"></div></div>
     <div style="margin-top:12px"><label class="f">Resting heart rate<input type="number" id="t-hr" inputmode="numeric" min="0" max="250"></label></div>
@@ -121,7 +121,10 @@ input[type=time],input[type=date]{-webkit-appearance:none;appearance:none;min-wi
   <div class="rng" id="k-seg" role="group" aria-label="Which stats"><button type="button" id="k-h" aria-pressed="true">Health</button><button type="button" id="k-s" aria-pressed="false">Sleep</button><button type="button" id="k-b" aria-pressed="false">Body</button><button type="button" id="k-w" aria-pressed="false">Workouts</button></div>
   <div class="rng" id="r-rng" role="group" aria-label="Range"></div>
   <div id="k-body" hidden>
-  <div class="stats" id="b-stats"></div>
+  <form class="box" id="b-form" novalidate><div class="bh"><h2>Add your numbers</h2><span>Fill in any you have</span></div>
+    <div class="g2"><label class="f">Weight (lb)<input type="number" id="b-wt" inputmode="decimal" min="1" max="1000" step="any"></label><label class="f">Date<input type="date" id="b-date"></label><label class="f">Chest (in)<input type="number" id="b-ch" inputmode="decimal" min="1" max="100" step="any"></label><label class="f">Waist (in)<input type="number" id="b-wa" inputmode="decimal" min="1" max="100" step="any"></label><label class="f">Upper arm (in)<input type="number" id="b-ar" inputmode="decimal" min="1" max="100" step="any"></label><label class="f">Thigh (in)<input type="number" id="b-th" inputmode="decimal" min="1" max="100" step="any"></label></div>
+    <button class="btn go" style="width:100%;margin-top:12px">Save</button><p class="note" id="b-msg" aria-live="polite">Weight once a week and measurements once a month is plenty.</p></form>
+  <div class="stats" id="b-stats" style="margin-top:12px"></div>
   <section class="box"><div class="bh"><h2 id="b-t">Weight</h2><span id="b-s"></span></div><div class="rng" id="b-pick" role="group" aria-label="Which measurement" style="margin:0 0 10px"></div><div id="b-chart"></div></section>
   <section class="box"><h2>Recent entries</h2><p class="note">Tap one to open or fix it.</p><div id="b-hist"></div></section>
   <p class="note">Go by the trend over a few weeks. Food, water and creatine can move weight a few pounds.</p>
@@ -725,7 +728,7 @@ $('v-supplements').addEventListener('click',e=>{const a=e.target.closest('[data-
   if(r)saveSup(o=>o.custom=o.custom.filter(c=>c.id!==r.dataset.rm))});
 $('v-supplements').addEventListener('change',e=>{const ti=e.target.dataset.tm;if(ti)return saveSup(o=>{if(e.target.value)o.time[ti]=e.target.value;else delete o.time[ti]});const id=e.target.dataset.ds;if(id)saveSup(o=>{const v=e.target.value.trim();if(v)o.dose[id]=v;else delete o.dose[id]})});
 $('s-form').onsubmit=e=>{e.preventDefault();const n=$('s-n').value.trim();if(!n)return;saveSup(o=>o.custom.push({id:'c'+Date.now(),n,d:$('s-d').value.trim(),w:$('s-w').value}));e.target.reset()};
-{const h=window.claude&&claude.hot,F=['s-n','s-d','s-w'];if(h&&h.snapshot)h.snapshot(()=>({f:F.map(i=>$(i).value)}));if(h&&h.ready)h.ready(d=>{if(d&&Array.isArray(d.f))F.forEach((i,j)=>{if(d.f[j])$(i).value=d.f[j]})})}
+{const h=window.claude&&claude.hot,F=['s-n','s-d','s-w','b-wt','b-ch','b-wa','b-ar','b-th'];if(h&&h.snapshot)h.snapshot(()=>({f:F.map(i=>$(i).value)}));if(h&&h.ready)h.ready(d=>{if(d&&Array.isArray(d.f))F.forEach((i,j)=>{if(d.f[j])$(i).value=d.f[j]})})}
 
 // ---- mind ----
 let tm=readLS(TL),dur=10,tick=null,phase='';
@@ -767,9 +770,10 @@ function trends(){
   // body page: latest value, change since the first entry, and one line chart at a time
   const ent=f=>Object.keys(days).filter(k=>k<=TODAY&&days[k][f]!==undefined).sort().map(k=>[k,days[k][f]]),sg=x=>(x>0?'+':x<0?'−':'')+f1(Math.abs(x));
   put($('b-stats'),Object.keys(BODY).map(f=>{const e=ent(f),[n,u]=BODY[f],l=e[e.length-1];return`<div class="st"><b>${l?f1(l[1])+' '+u:'–'}</b><span>${n.toLowerCase()}${e.length>1?`<br>${sg(l[1]-e[0][1])} ${u} since ${nice(e[0][0],{month:'short',day:'numeric'})}`:''}</span></div>`}).join(''));
+  for(const f in BODY){const e=ent(f);$('b-'+f).placeholder=e.length?'last '+e[e.length-1][1]:''}
   put($('b-pick'),Object.keys(BODY).map(f=>`<button type="button" id="bp-${f}" data-f="${f}" aria-pressed="${f===bsel}">${BODY[f][0]}</button>`).join(''));
   {const[n,u]=BODY[bsel],e=ent(bsel).filter(x=>x[0]>=A[0]),v=e.map(x=>x[1]);$('b-t').textContent=n;
-   if(!e.length){$('b-s').textContent='';put($('b-chart'),'<p class="note">No entries in this range yet. Add one in Today, under Body.</p>')}
+   if(!e.length){$('b-s').textContent='';put($('b-chart'),'<p class="note">No entries in this range yet. Add one at the top of this page.</p>')}
    else{let lo=Math.min(...v),hi=Math.max(...v);const pd=Math.max((hi-lo)*.15,bsel==='wt'?1:.25);lo-=pd;hi+=pd;const t0=+parse(A[0]),t1=+parse(TODAY),P=e.map(([k,y])=>[(2+(parse(k)-t0)/(t1-t0)*96).toFixed(2),((hi-y)/(hi-lo)*100).toFixed(2)]);
     $('b-s').textContent=e.length>1?sg(v[v.length-1]-v[0])+' '+u+' in this range':'1 entry';
     put($('b-chart'),`<div class="cx"><span>${f1(Math.max(...v))} ${u} high</span><span>${f1(Math.min(...v))} ${u} low</span></div><svg class="ln" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="${n}, ${e.length} entries, from ${f1(v[0])} to ${f1(v[v.length-1])} ${u}"><g fill="none" stroke="var(--blue)" stroke-linecap="round" stroke-linejoin="round"><path vector-effect="non-scaling-stroke" stroke-width="2.5" d="M${P.map(p=>p.join(' ')).join('L')}"/>${P.map(p=>`<path vector-effect="non-scaling-stroke" stroke-width="8" d="M${p.join(' ')}h.01"/>`).join('')}</g></svg><div class="cx"><span>${nice(A[0],{month:'short',day:'numeric'})}</span><span>Today</span></div>`)}}
@@ -797,6 +801,12 @@ function trends(){
 }
 const SEG={h:'k-health',s:'k-sleep',b:'k-body',w:'k-work'};
 for(const k in SEG)$('k-'+k).onclick=()=>{for(const x in SEG){$(SEG[x]).hidden=x!==k;$('k-'+x).setAttribute('aria-pressed',x===k)}$('r-rng').hidden=k==='w'};
+$('b-form').onsubmit=e=>{e.preventDefault();const k=$('b-date').value||TODAY,v={};
+  if(!isD(k)||k>TODAY){$('b-msg').textContent='Pick today or an earlier date.';return}
+  for(const f in BODY){const t=$('b-'+f).value;if(t==='')continue;const n=num(t,1,f==='wt'?1000:100);if(n===undefined){$('b-msg').textContent='Check your '+BODY[f][0].toLowerCase()+'. That number looks off.';$('b-'+f).focus();return}v[f]=n}
+  if(!Object.keys(v).length){$('b-msg').textContent='Enter at least one number first.';return}
+  saveDay(k,d=>Object.assign(d,v));for(const f in BODY)$('b-'+f).value='';$('b-date').value=TODAY;$('b-msg').textContent='Saved for '+nice(k)+'.'};
+$('b-date').value=TODAY;$('b-date').max=TODAY;
 $('b-pick').onclick=e=>{const b=e.target.closest('button');if(b){bsel=b.dataset.f;trends()}};
 $('r-rng').onclick=e=>{const b=e.target.closest('button');if(b){range=+b.dataset.n;trends()}};
 $('r-more').onclick=()=>{shown+=30;trends()};
