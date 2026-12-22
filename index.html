@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workout🔥🔥🔥</title>
+<meta name="claude:search" content="A daily health and training app with five tabs. Today logs sleep, supplements, meditation, stress, energy and body weight. Train is a five-day gym split with sprints, logged weights and a 52-week plan. Supps is an editable supplement plan with doses and cautions, Mind is a paced breathing timer, and Trends shows charts, patterns and past days. Similar to a habit tracker, workout log or wellness journal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a coach's chalkboard — direct, physical, no fluff.
+   IDEA: the gym's whiteboard training card; plates loaded on a bar as the week fills.
+   PICTURE: a barbell that gains one bumper plate per completed day, above the day cards.
+   COLOUR and TYPE: rubber-floor charcoal / chalk white, bumper red + blue; Barlow Condensed + Barlow.
+   LAYOUT: one column of day cards, today first-open; analytics; tips at the end. */
+:root{color-scheme:light dark;--bg:light-dark(#f2f0eb,#17181a);--card:light-dark(#fff,#222427);--ink:light-dark(#141414,#f1efe9);--mute:light-dark(#5d5d5a,#a3a29d);--line:light-dark(#dcd9d1,#33363a);--red:#e2382b;--blue:light-dark(#2459c9,#5b8cf0);--ok:light-dark(#1d7a46,#4cc483);--skip:light-dark(#9a978f,#6c6b67)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0}
+.wrap{max-width:720px;margin:0 auto;padding:clamp(20px,4vw,40px) max(4vw,16px) 48px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<style>
+.nav{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:var(--bg);margin:-8px -4px 16px;padding:8px 0;border-bottom:1px solid var(--line)}
+.nav a{display:grid;place-items:center;min-height:44px;border-radius:10px;color:var(--mute);text-decoration:none;font:600 clamp(16px,4.6vw,20px) "Barlow Condensed",sans-serif}
+.nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+[hidden]{display:none!important}
+.view h1{font-size:clamp(32px,7vw,46px)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+.box h2{font-size:25px}.bh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}.bh span{color:var(--mute);font-size:15px;text-align:right}
+.dnav{display:flex;align-items:center;gap:8px}.dnav h1{flex:1}
+.ib{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px;cursor:pointer}.ib:disabled{opacity:.3}
+.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:14px}
+.five div{height:92px;border-radius:10px;border:2px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;padding:7px;font-size:13px;font-weight:600;color:var(--mute);line-height:1.15}
+.five b{font:700 24px/1 "Barlow Condensed";margin-bottom:auto}
+.five .on{color:#fff;border-color:transparent}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.f{display:block;font-size:14px;color:var(--mute)}
+.f input,.f select,.f textarea{display:block;width:100%;min-height:44px;margin-top:3px;padding:8px;font:16px Barlow,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.rate{margin-top:12px}.rate>span{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
+.rate div{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:4px}
+.rate button{min-height:44px;border-radius:9px;border:1px solid var(--line);background:var(--bg);font:700 19px "Barlow Condensed";cursor:pointer}
+.rate button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sup{padding:0}.when{font-size:14px;font-weight:600;color:var(--mute);margin:8px 0 0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.btns .btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
+.go{background:var(--red)!important;border-color:var(--red)!important;color:#fff!important}
+</style>
+<nav class="nav" aria-label="App sections"><a href="#today" aria-current="page">Today</a><a href="#train">Train</a><a href="#supplements">Supps</a><a href="#mind">Mind</a><a href="#trends">Trends</a></nav>
+
+<div class="view" id="v-today">
+  <div class="dnav"><h1 id="t-title">Today</h1><button class="ib" id="t-prev" type="button" aria-label="Previous day">‹</button><button class="ib" id="t-next" type="button" aria-label="Next day">›</button></div>
+  <div class="wk" id="t-sub"></div>
+  <div class="five" id="t-five"></div>
+  <section class="box"><div class="bh"><h2>Sleep</h2><span id="t-slh">Night before</span></div>
+    <div class="g2"><label class="f">Bed<input type="time" id="t-bd"></label><label class="f">Wake<input type="time" id="t-wk"></label><label class="f" style="grid-column:1/-1">Hours slept<input type="number" id="t-sl" inputmode="decimal" min="0" max="24" step="0.25"></label></div>
+    <div class="rate"><span><b>Sleep quality</b><i>1 poor, 5 great</i></span><div data-r="q" role="group" aria-label="Sleep quality"></div></div></section>
+  <section class="box"><div class="bh"><h2>Training</h2><span id="t-trs"></span></div><div id="t-tr"></div><div class="btns"><a class="btn" href="#train">Open workout</a></div></section>
+  <section class="box"><div class="bh"><h2>Supplements</h2><span id="t-sus"></span></div><div id="t-su"></div></section>
+  <section class="box"><div class="bh"><h2>Mind</h2><span>Daily goal: 10 min</span></div>
+    <label class="f">Minutes meditated<input type="number" id="t-m" inputmode="numeric" min="0" max="600" step="1"></label>
+    <div class="btns"><a class="btn go" href="#mind">Start a session</a></div>
+    <div class="rate"><span><b>Stress</b><i>1 calm, 5 very stressed</i></span><div data-r="st" role="group" aria-label="Stress"></div></div>
+    <div class="rate"><span><b>Energy</b><i>1 drained, 5 strong</i></span><div data-r="en" role="group" aria-label="Energy"></div></div></section>
+  <section class="box"><div class="bh"><h2>Body and notes</h2><span>Optional</span></div>
+    <div class="g2"><label class="f">Body weight (lb)<input type="number" id="t-wt" inputmode="decimal" min="0" max="1000" step="0.1"></label><label class="f">Resting heart rate<input type="number" id="t-hr" inputmode="numeric" min="0" max="250"></label></div>
+    <label class="f" style="margin-top:8px">Note<textarea id="t-nt" rows="2" maxlength="500"></textarea></label></section>
+  <p class="note" id="t-sync">Saved on this device</p>
+</div>
+
+<style>
+.sc{border-top:1px solid var(--line);padding:12px 0}.sc:first-of-type{border:0}
+.sc header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.sc h3{font-size:22px}.sc p{margin:6px 0 0;font-size:15px}.sc .cau{color:var(--red);font-weight:500}
+.sw{min-width:74px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer}.sw[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:light-dark(#fff,#10231a)}
+.sc .f{margin-top:8px}.tl{margin:0;padding-left:18px;font-size:15px;list-style:disc}.tl li{padding:4px 0}
+</style>
+<div class="view" id="v-supplements" hidden>
+  <h1>Supplements</h1>
+  <p class="wk">Four basics are on. Turn anything on or off, and set the dose to match your label.</p>
+  <section class="box" style="border-color:var(--red)"><h2>Check first</h2><p style="margin:6px 0 0;font-size:15px">This plan is general information for healthy adults, not medical advice. Ask a doctor or pharmacist before starting if you take any medicine, are pregnant or breastfeeding, are under 18, or have a kidney, liver, thyroid or heart condition.</p></section>
+  <section class="box" id="s-list"></section>
+  <section class="box"><h2>Add your own</h2><form id="s-form"><div class="g2" style="margin-top:8px"><label class="f">Name<input id="s-n" maxlength="60" required></label><label class="f">Dose<input id="s-d" maxlength="60"></label></div><label class="f" style="margin-top:8px">When<select id="s-w"><option value="am">Morning, with food</option><option value="wo">Around your workout</option><option value="pm">Evening</option></select></label><div class="btns"><button class="btn">Add supplement</button></div></form></section>
+  <section class="box"><h2>Skip these</h2><ul class="tl"><li>“Cortisol blockers” and testosterone boosters. NIH found no strength or hormone effect from tribulus and no performance benefit for men from DHEA.</li><li>Proprietary blends, which hide how much of each ingredient you get.</li><li>Pure powdered caffeine. A small measuring error can be fatal.</li></ul><p class="note">Look for NSF Certified for Sport or Informed Sport on the label. Add one new supplement at a time, about two weeks apart, so you can tell what each one does.</p><p class="note">Doses and limits for creatine, caffeine, protein, magnesium, vitamin D and ashwagandha: NIH Office of Dietary Supplements fact sheets.</p></section>
+</div>
+
+<style>
+.pace{display:grid;place-items:center;height:290px;position:relative;overflow:hidden}
+.orb{width:120px;height:120px;border-radius:50%;background:var(--blue);transition:transform 1s ease-in-out}
+.orbt{position:absolute;color:#fff;text-align:center;font:700 25px/1.1 "Barlow Condensed"}.orbt small{display:block;font:500 15px Barlow}
+.dur{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.dur button{min-height:44px;border-radius:9px;border:1px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer}.dur button[aria-pressed=true]{background:var(--blue);color:light-dark(#fff,#10172a)}
+</style>
+<div class="view" id="v-mind" hidden>
+  <h1>Slow it down</h1><p class="wk" id="m-sub"></p>
+  <section class="box"><div class="pace"><div class="orb" id="m-orb"></div><div class="orbt"><span id="m-cue">Ready</span><small id="m-left">10:00</small></div></div>
+    <div class="dur" id="m-dur" role="group" aria-label="Session length"></div>
+    <div class="btns"><button class="btn go" id="m-go" type="button">Start</button></div>
+    <p class="note" id="m-msg" aria-live="polite">Breathe in for 4 seconds, out for 6. If you feel lightheaded, stop and breathe normally.</p></section>
+  <section class="box"><h2>Keep everyday stress down</h2><ul class="tl"><li><b>Sleep first:</b> 7 hours or more, with the same wake time every day.</li><li><b>Caffeine early:</b> none after noon.</li><li><b>Eat enough:</b> hard training on too little food adds stress.</li><li><b>Respect rest:</b> take Sundays off and keep deload weeks light.</li><li><b>Get outside:</b> a 10-minute walk in daylight, ideally in the morning.</li></ul><p class="note">This app tracks how stressed you feel. It can't measure cortisol; only a lab test can. Cortisol also rises normally each morning and during hard workouts, so the aim is good recovery, not the lowest number. If stress stays high for weeks, talk to a doctor.</p></section>
+</div>
+
+<style>
+.rng{display:flex;gap:6px;margin:12px 0}.rng button{min-height:44px;padding:0 13px;white-space:nowrap;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;cursor:pointer}.rng button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ch{position:relative;display:flex;align-items:flex-end;gap:1px;height:92px;border-bottom:1px solid var(--line)}.ch i{flex:1;border-radius:3px 3px 0 0}.ch u{position:absolute;left:0;right:0;border-top:1px dashed var(--mute)}
+.cx{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
+.hrow{display:grid;grid-template-columns:78px minmax(0,1fr) 20px;gap:8px;align-items:center;width:100%;min-height:52px;padding:8px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left;cursor:pointer;font-size:14px}.hrow b{font-size:15px}
+</style>
+<div class="view" id="v-trends" hidden>
+  <h1>Trends</h1>
+  <div class="rng" id="r-rng" role="group" aria-label="Range"></div>
+  <div class="stats" id="r-stats"></div>
+  <div id="r-charts"></div>
+  <section class="box"><h2>What goes together</h2><ul class="tl" id="r-ins" style="margin-top:6px"></ul><p class="note">These are patterns in your own log, not proof that one thing causes another.</p></section>
+  <section class="box"><h2>Past days</h2><p class="note">Tap a day to open or fix it.</p><div id="r-hist"></div><div class="btns"><button class="btn" id="r-more" type="button">Show more</button></div></section>
+</div>
+
+<div class="view" id="v-train" hidden>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+.top h1{font-size:clamp(32px,7vw,46px);text-wrap:balance}
+.wk{color:var(--mute);font-weight:500;margin-top:4px}
+.sync{font-size:13px;color:var(--mute)}
+.bar{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:18px 0 8px;padding:14px 14px 10px}
+.bar svg{display:block;width:100%;height:auto}
+.prog{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:15px;color:var(--mute);padding:4px 4px 0}
+.prog b{color:var(--ink);font-family:"Barlow Condensed";font-size:22px}
+</style>
+<header class="top">
+  <div><h1>Lean muscle week</h1><div class="wk" id="wk">This week</div></div>
+  <div class="sync" id="sync">Saved on this device</div>
+</header>
+<div class="bar" aria-hidden="true"><svg id="bb" viewBox="0 0 600 120"></svg>
+  <div class="prog"><span id="pd">0 of 6 days done</span><span><b id="pp">0%</b> of sets ticked</span></div>
+</div>
+
+<style>
+:root{--gold:light-dark(#a86f00,#e8b23a)}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:12px 0 8px;padding:14px}
+.plan .ph{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.plan h2{font-size:28px}
+.plan .pw{color:var(--mute);font-size:15px;font-weight:600}
+.pill{display:inline-block;color:#fff;border-radius:6px;padding:0 8px;font:600 15px Barlow}
+.strip{display:grid;grid-template-columns:repeat(52,minmax(0,1fr));gap:2px;margin:12px 0 4px}
+.strip i{display:block;height:18px;border-radius:2px;opacity:.3}
+.strip i.past{opacity:.8}.strip i.cur{opacity:1;outline:2px solid var(--ink);outline-offset:1px}
+.ql{display:grid;grid-template-columns:repeat(4,1fr);font-size:13px;color:var(--mute)}
+.ptip{margin:10px 0 0;font-size:15px}
+.pset{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:14px;color:var(--mute)}
+.pset input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-height:40px}
+.lnk{background:none;border:0;padding:0;color:var(--blue);font-weight:600;cursor:pointer;min-height:40px}
+</style>
+<section class="plan" aria-labelledby="plh">
+  <div class="ph"><h2 id="plh">Year plan</h2><span class="pw" id="pw"></span></div>
+  <div class="ptip" id="pnow"></div>
+  <div class="strip" id="strip" aria-hidden="true"></div>
+  <div class="ql" aria-hidden="true"><span>Q1</span><span>Q2</span><span>Q3</span><span>Q4</span></div>
+  <div class="lg"><span><i style="background:var(--blue)"></i>Build</span><span><i style="background:var(--red)"></i>Strength</span><span><i style="background:var(--gold)"></i>Peak</span><span><i style="background:var(--skip)"></i>Deload</span></div>
+  <p class="ptip" id="ptip"></p>
+  <div class="pset"><span id="pstart"></span><button class="lnk" id="pchg" type="button">Change start</button><input type="date" id="pdate" hidden aria-label="Plan start date"></div>
+</section>
+
+<style>
+.day{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:12px;overflow:hidden}
+.day>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 14px;min-height:64px}
+.day>summary::-webkit-details-marker{display:none}
+.dn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 17px "Barlow Condensed";background:var(--bg);border:2px solid var(--line)}
+.day.done .dn{background:var(--ok);border-color:var(--ok);color:#fff}
+.day.skip .dn{background:var(--skip);border-color:var(--skip);color:#fff;text-decoration:line-through}
+.day.skip h2{color:var(--mute)}
+.day.today .dn{border-color:var(--red)}
+.day h2{font-size:24px}.fc{color:var(--mute);font-size:15px}
+.cnt{font:600 17px "Barlow Condensed";color:var(--mute);white-space:nowrap}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:#fff;background:var(--red);border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:3px}
+.tag.sp{background:var(--blue)}
+ul{list-style:none;margin:0;padding:0 8px 10px}
+li label{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 8px;min-height:48px;border-top:1px solid var(--line);cursor:pointer}
+li input{appearance:none;width:26px;height:26px;border:2px solid var(--mute);border-radius:7px;margin:0;display:grid;place-items:center;cursor:pointer}
+li input:checked{background:var(--ok);border-color:var(--ok)}
+li input:checked::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+li input:checked~.ex{color:var(--mute);text-decoration:line-through}
+.wt{display:flex;align-items:center;gap:8px;padding:0 8px 10px 48px;font-size:14px;color:var(--mute)}
+.wt input,.lt input{appearance:textfield;width:96px;height:40px;border:1px solid var(--line);border-radius:8px;display:block;padding:0 8px;background:var(--bg);color:var(--ink);font:inherit}
+.wt input::after{content:none}
+.wt{flex-wrap:wrap}.wl{font-size:13px}.wm{display:none;flex-basis:100%;color:var(--red);font-weight:600}li.need .wm{display:block}li.need .wt input{border:2px solid var(--red)}
+.hw{display:inline-flex;align-items:center;gap:6px;margin:0 8px 10px 48px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:14px;font-weight:600;color:var(--blue)}
+.hw[aria-expanded=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.hp{margin:0 8px 14px 48px;background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:10px;padding:10px 14px;font-size:15px}
+.hp .mu{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.hp .mu span{font-size:13px;font-weight:600;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 8px}
+.hp ol{margin:0;padding:0 0 0 20px;list-style:decimal}
+.hp ol li{padding:3px 0}
+.hp .tipx{margin:8px 0 0;color:var(--mute);font-size:14px}
+.hp a{display:inline-flex;align-items:center;min-height:40px;margin-top:4px;color:var(--blue);font-weight:600}
+.ex{font-weight:500}.rx{font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap;font-size:15px}
+.sk{border-top:1px solid var(--line);padding:10px 8px 2px;display:flex;justify-content:flex-end}
+.skb{min-height:44px;padding:0 16px;border-radius:10px;border:1px dashed var(--skip);background:transparent;cursor:pointer;font-weight:600;color:var(--mute)}
+.day.skip .skb{border-style:solid;background:var(--skip);color:#fff}
+</style>
+<main id="days"></main>
+
+<style>
+.an{margin-top:28px}
+.an h3{font-size:28px;margin-bottom:10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.st b{display:block;font:700 clamp(28px,6vw,36px)/1 "Barlow Condensed";font-variant-numeric:tabular-nums}
+.st span{font-size:14px;color:var(--mute)}
+.hist{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px}
+.hist h4{margin:0 0 10px;font:600 17px Barlow}
+.cols{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;align-items:end;height:150px}
+.col{display:flex;flex-direction:column;justify-content:flex-end;height:100%;gap:2px}
+.col i{display:block;border-radius:4px}
+.col .d{background:var(--ok)}.col .s{background:var(--skip)}
+.col.cur .d{background:var(--red)}
+.xl{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:6px;font-size:13px;color:var(--mute);text-align:center;white-space:nowrap}
+.xl span:nth-child(odd){visibility:visible}
+@media(max-width:420px){.xl span:nth-child(even){visibility:hidden}}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:10px}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.facts{margin:10px 0 0;padding:0;font-size:15px}
+.facts li{padding:6px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+.facts li b{font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+<section class="an" aria-labelledby="anh">
+  <h3 id="anh">Your numbers</h3>
+  <div class="stats" id="stats"></div>
+  <div class="hist">
+    <h4>Workouts per week · last 8 weeks</h4>
+    <div class="cols" id="cols"></div>
+    <div class="xl" id="xl"></div>
+    <div class="lg"><span><i style="background:var(--ok)"></i>Done</span><span><i style="background:var(--skip)"></i>Skipped</span><span><i style="background:var(--red)"></i>This week</span></div>
+  </div>
+  <ul class="facts" id="facts"></ul>
+  <style>
+  .lt{display:grid;grid-template-columns:minmax(0,1fr) 48px 72px 76px;gap:8px;align-items:center;font-size:15px}
+  .lt .h{font-size:13px;color:var(--mute)}
+  .lt b{font-variant-numeric:tabular-nums}
+  .lt small{display:block;color:var(--ok);font-weight:600}
+  .lt input{width:76px}
+  </style>
+  <div class="hist">
+    <h4>Main lifts · this year (lb)</h4>
+    <div class="lt" id="lifts"></div>
+    <p class="note">Start and Best come from the weights you log on the main lifts. Set a goal for the year and check each quarter whether you're on pace.</p>
+  </div>
+</section>
+
+<style>
+.foot{margin-top:28px}
+.foot h3{font-size:24px;margin-bottom:6px}
+.foot ul{padding:0}.foot li{padding:6px 0 6px 18px;position:relative;border:0}
+.foot li::before{content:"";position:absolute;left:0;top:15px;width:8px;height:8px;background:var(--red);border-radius:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;align-items:center}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+.note{font-size:13px;color:var(--mute)}
+#ask{display:none;align-items:center;gap:10px;flex-wrap:wrap}
+#ask.on{display:flex}
+.red{background:var(--red);color:#fff;border-color:var(--red)}
+</style>
+<section class="foot">
+  <h3>Stay lean while you grow</h3>
+  <ul>
+    <li><b>Year plan:</b> each quarter is 4 weeks Build (4×10) → 4 weeks Strength (5×5) → 4 weeks Peak (5×3) → 1 lighter Deload week. Only the main lifts change sets and reps. Log the weight you use on every lift — a lift can't be ticked off until its weight is in. Start each new quarter about 5% heavier than the last.</li>
+    <li><b>Overload:</b> once you hit every rep on every set with good form, add weight next time (about 5 lb upper, 10 lb lower).</li>
+    <li><b>Sprints:</b> Wednesday and Saturday, never on leg days, so your legs are fresh for squats and deadlifts. Sprint all-out but stop the session if your speed drops off a lot; quality beats rounds. On the treadmill, straddle the belt between sprints — don't jump on and off a moving belt. The bike is the safer pick if your hamstrings feel tight.</li>
+    <li><b>Calories:</b> maintenance to +200–300 a day; a big surplus adds fat.</li>
+    <li><b>Protein:</b> about 0.7–1 g per lb of bodyweight daily.</li>
+    <li><b>Sleep:</b> 7–9 hours.</li>
+    <li><b>Rest:</b> 2–3 min on heavy lifts, 60–90 sec on accessories.</li>
+    <li><b>Form first:</b> leave 1–2 reps in reserve.</li>
+    <li><b>Planet Fitness:</b> equipment varies by club. If a machine is missing or taken, swap in the dumbbell or cable version. Dumbbells usually top out around 60–75 lb, so when one gets easy, slow the lowering to 3 seconds or move to the machine version.</li>
+    <li><b>Keep it to an hour:</b> superset the arm and ab moves (back to back, then rest) and don't rest longer than listed.</li>
+    <li><b>Skipped a day?</b> Tap "Mark skipped" on it and just pick up with the next one — don't try to cram two days together.</li>
+  </ul>
+  <div class="row">
+    <button class="btn" id="clr">Clear this week</button>
+    <span id="ask"><span>Untick everything this week?</span><button class="btn red" id="yes">Clear</button><button class="btn" id="no">Cancel</button></span>
+  </div>
+  <p class="note">Checks reset on their own every Monday. Past weeks are kept for your numbers.</p>
+</section>
+</div>
+</div>
+
+<script>
+{
+// Third value 1 = sprint set (counted in analytics).
+const DAYS=[
+ {id:'mon',d:'Mon',name:'Monday',focus:'Upper · Strength · ~60 min',items:[['Warm-up: treadmill + arm circles','5–7 min'],['Smith machine bench press','4×8'],['Seated row machine','4×8'],['Seated dumbbell shoulder press','3×8'],['Assisted pull-up machine','3×8'],['Incline dumbbell press','3×10'],['Dumbbell curls (superset ↓)','3×10'],['Assisted dip machine','3×10'],['Cool-down stretch (stretch area)','5 min']]},
+ {id:'tue',d:'Tue',name:'Tuesday',focus:'Lower · Strength · ~55 min',items:[['Warm-up: bike + bodyweight squats','5–7 min'],['Smith machine squat','4×8'],['Dumbbell Romanian deadlift','3×8'],['Dumbbell walking lunges','3×10/leg'],['Leg curl machine','3×12'],['Calf raises on leg press','4×15'],['Dumbbell shrugs','4×12'],['Plank','3×45 s'],['Cool-down stretch (stretch area)','5 min']]},
+ {id:'wed',d:'Wed',name:'Wednesday',focus:'Sprints + Core · ~55 min',sp:1,items:[['Warm-up walk','5 min'],['Drills: leg swings, high knees, butt kicks','5 min'],['Build-ups: 3 × 15 s at 70–80% speed','3 min'],['Sprints: treadmill or bike — 20 s all-out / 100 s easy','8 rounds',1],['Easy incline walk (cool-down)','8 min'],['Captain\'s chair leg raises','3×12'],['Ab crunch machine','3×15'],['Dumbbell Russian twists','3×20'],['Side plank','3×30 s/side'],['Stretching (stretch area)','8 min']]},
+ {id:'thu',d:'Thu',name:'Thursday',focus:'Upper · Volume · ~60 min',items:[['Warm-up: light cardio + light presses','5–7 min'],['Incline dumbbell press','4×10'],['Cable seated row','4×10'],['Shoulder press machine','3×10'],['Lat pulldown machine','3×10'],['Pec fly machine','3×12'],['Dumbbell lateral raises','3×12'],['Cable face pulls','3×15'],['Dumbbell hammer curls (superset ↓)','3×12'],['Cable overhead triceps extension','3×12'],['Cool-down stretch (stretch area)','5 min']]},
+ {id:'fri',d:'Fri',name:'Friday',focus:'Lower + Arms & Shoulders · ~60 min',items:[['Warm-up: bike + hip openers','5–7 min'],['Smith machine Romanian deadlift','3×8'],['Dumbbell Bulgarian split squats','3×10/leg'],['Leg press','3×10'],['Calf raises on leg press','3×15'],['Dumbbell lateral raises','4×15'],['Cable curls (superset ↓)','3×10'],['Dumbbell skull crushers','3×10'],['Dumbbell farmer\'s carry','3×40 s'],['Cool-down stretch (stretch area)','5 min']]},
+ {id:'sat',d:'Sat',name:'Saturday',focus:'Upper pump + Sprints · ~60 min',sp:1,items:[['Warm-up','5 min'],['Assisted chin-ups','3×8'],['Push-ups','3×15'],['Dumbbell Arnold press','3×10'],['Cable chest fly','3×12'],['Reverse pec deck (rear delts)','3×15'],['Smith machine shrugs','3×12'],['Incline dumbbell curls (superset ↓)','3×12'],['Cable triceps pushdowns','3×12'],['Sprint warm-up: easy jog + 2 build-ups','4 min'],['Sprints: bike or treadmill — 30 s all-out / 90 s easy','6 rounds',1],['Stretching','5 min']]},
+ {id:'sun',d:'Sun',name:'Sunday',focus:'Rest & recover',opt:1,items:[['Full rest day','Sleep 7–9 h']]}
+];
+const WORK=DAYS.filter(d=>!d.opt);
+const key=(d,i)=>d.id+':'+d.items[i][0];
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const monOf=d=>addD(d,-((d.getDay()+6)%7));
+const now=new Date();const dow=(now.getDay()+6)%7;
+const mon=monOf(now),sun=addD(mon,6);
+const WEEK=ymd(mon),TODAY=ymd(now);
+const fmt=d=>d.toLocaleDateString(undefined,{month:'short',day:'numeric'});
+document.getElementById('wk').textContent='Week of '+fmt(mon)+' – '+fmt(sun);
+
+// ---- data: {weeks:{'YYYY-MM-DD':{c:{key:1},s:{dayId:1}}}} ----
+const LS='lmw-log-v1';
+let log={weeks:{},goals:{}};
+const clean=o=>{const out={weeks:{},goals:{}};if(o&&typeof o.start==='string'&&/^\d{4}-\d\d-\d\d$/.test(o.start))out.start=o.start;if(o&&o.goals&&typeof o.goals==='object')for(const g in o.goals){const v=+o.goals[g];if(v>0)out.goals[g]=v}if(o&&o.weeks&&typeof o.weeks==='object')for(const w in o.weeks){if(!/^\d{4}-\d\d-\d\d$/.test(w))continue;const v=o.weeks[w]||{};out.weeks[w]={c:Object.assign({},v.c||{}),s:Object.assign({},v.s||{}),w:Object.assign({},v.w||{})}}return out};
+try{log=clean(JSON.parse(localStorage.getItem(LS)||'null'))}catch(e){}
+if(!log.start){log.start=WEEK;try{localStorage.setItem(LS,JSON.stringify(log))}catch(e){}}
+// Migrate last version's index-based ticks (same week only).
+const OLD={wed:['Warm-up walk','Incline treadmill, bike or stair climber','Captain\'s chair leg raises','Ab crunch machine','Dumbbell Russian twists','Side plank','Dead bugs','Stretching (stretch area)'],sat:['Warm-up','Assisted chin-ups','Push-ups','Dumbbell Arnold press','Cable chest fly','Reverse pec deck (rear delts)','Incline dumbbell curls (superset ↓)','Cable triceps pushdowns','Bike or treadmill intervals (30 s hard / 60 s easy)','Stretching']};
+function migrate(old){
+  if(!old||old.week!==WEEK||!old.checks)return false;
+  const W=wk();if(Object.keys(W.c).length)return false;
+  for(const k in old.checks){const m=/^([a-z]{3})(\d+)$/.exec(k);if(!m)continue;const d=DAYS.find(x=>x.id===m[1]);if(!d)continue;
+    const nm=OLD[d.id]?OLD[d.id][+m[2]]:(d.items[+m[2]]||[])[0];if(nm&&d.items.some(it=>it[0]===nm))W.c[d.id+':'+nm]=1}
+  return true;
+}
+function wk(w=WEEK){const W=log.weeks[w]||(log.weeks[w]={c:{},s:{},w:{}});W.w=W.w||{};return W}
+try{const o=JSON.parse(localStorage.getItem('lmw-v3')||'null');if(migrate(o))localStorage.removeItem('lmw-v3')}catch(e){}
+
+// ---- how-to guides: [name prefix, muscles, steps, tip] ----
+const HOW=[
+ ['Smith machine bench press','Chest, triceps, front shoulders',['Lie with the bar over your mid-chest, hands a bit wider than shoulders, feet flat.','Pinch your shoulder blades together, unhook the bar, and lower it to your lower chest with elbows about 45° from your body.','Press straight up until your arms are nearly straight.'],'Set the safety stops just below chest height.'],
+ ['Seated row machine','Upper back, lats, biceps',['Chest against the pad, grab the handles with arms long.','Pull your elbows back past your body and squeeze your shoulder blades together.','Let the weight return slowly until your arms are straight again.'],'Don\'t lean back to move the weight.'],
+ ['Seated dumbbell shoulder press','Shoulders, triceps',['Sit on an upright bench, dumbbells at shoulder height, palms forward.','Press up until your arms are nearly straight overhead.','Lower slowly to ear level.'],'Keep your lower back against the pad; no arching.'],
+ ['Assisted pull-up machine','Lats, upper back, biceps',['Pick the assist weight (more weight = more help) and kneel on the pad.','Grip the bars wider than your shoulders and pull your chest up toward the handles.','Lower all the way down with control.'],'Lower the assist weight as you get stronger.'],
+ ['Incline dumbbell press','Upper chest, shoulders, triceps',['Set the bench to 30–45° and sit back with dumbbells at your chest.','Press up over your chest until your arms are nearly straight.','Lower slowly until the dumbbells are level with your chest, elbows about 45°.'],null],
+ ['Dumbbell curls','Biceps',['Stand tall, dumbbells at your sides, elbows pinned to your ribs.','Curl up, turning your palms to face your shoulders.','Lower over 2–3 seconds.'],'No swinging; if you have to swing, go lighter.'],
+ ['Assisted dip machine','Triceps, chest',['Kneel or stand on the pad and grip the handles with straight arms.','Bend your elbows and lower until they reach about 90°.','Press back up to straight arms.'],'Keep your shoulders down away from your ears.'],
+ ['Smith machine squat','Quads, glutes',['Bar across your upper back, feet shoulder-width and slightly in front of the bar.','Sit down and back until your thighs are about parallel, knees tracking over your toes.','Drive up through the middle of your feet.'],'Set the safety stops just below your lowest point.'],
+ ['Dumbbell Romanian deadlift','Hamstrings, glutes, lower back',['Stand with dumbbells in front of your thighs, knees slightly bent.','Push your hips back and slide the dumbbells down your legs, back flat.','Stop when you feel a strong hamstring stretch (around mid-shin), then squeeze your glutes to stand.'],'It\'s a hip hinge, not a squat; your knees barely move.'],
+ ['Smith machine Romanian deadlift','Hamstrings, glutes, lower back',['Stand holding the bar in front of your thighs, hands just outside your legs, knees slightly bent.','Push your hips back and lower the bar along your legs with a flat back.','Stop at a strong hamstring stretch (around mid-shin) and squeeze your glutes to stand.'],'Keep the bar close to your legs the whole time.'],
+ ['Dumbbell walking lunges','Quads, glutes',['Hold dumbbells at your sides and take a long step forward.','Lower until your back knee almost touches the floor; front knee stays over your ankle.','Push through your front heel and step straight into the next lunge.'],null],
+ ['Leg curl machine','Hamstrings',['Line your knees up with the machine\'s pivot and set the pad just above your heels.','Curl your heels toward your butt.','Lower slowly.'],null],
+ ['Calf raises on leg press','Calves',['Put the balls of your feet on the bottom edge of the platform, knees nearly straight.','Press the platform away by pointing your toes.','Lower your heels for a full stretch and pause briefly.'],'Keep the safety handles locked within reach.'],
+ ['Plank','Core',['Forearms on the floor, elbows under your shoulders.','Lift into a straight line from head to heels.','Squeeze your glutes and brace your abs; breathe normally.'],'Stop when your hips start to sag.'],
+ ['Drills','Hips, hamstrings (warm-up)',['Leg swings: 10 front-to-back and 10 side-to-side per leg, holding something for balance.','High knees: 20 m or 20 s, driving knees to hip height.','Butt kicks: 20 m or 20 s, heels toward your glutes.'],null],
+ ['Build-ups','Warm-up',['Run or pedal 15 s at about 70–80% of top speed.','Ease off for 30–45 s.','Repeat 3 times, a little faster each time.'],null],
+ ['Sprint warm-up','Warm-up',['Jog or pedal easily for 2–3 min.','Do 2 build-ups: 15 s at about 70–80% speed with easy recovery.'],null],
+ ['Sprints','Legs, heart and lungs',['Treadmill: set the speed and incline, then lower yourself onto the belt holding the rails. Bike: set high resistance.','Go all-out for the work interval.','Recover easy for the rest interval. On a treadmill, straddle the belt between sprints.'],'Stop the session if your speed drops off a lot.'],
+ ['Captain\'s chair leg raises','Lower abs, hip flexors',['Back flat against the pad, forearms on the arm rests.','Raise your knees toward your chest, curling your hips up.','Lower slowly without swinging.'],'Straight legs make it harder.'],
+ ['Ab crunch machine','Abs',['Pick a light weight and set your grip.','Crunch by curling your rib cage toward your hips.','Return slowly.'],'Your abs do the work, not your arms.'],
+ ['Dumbbell Russian twists','Obliques',['Sit on the floor and lean back about 45°, holding a dumbbell at your chest.','Rotate your shoulders to one side, then the other; each side counts as one.','Keep your chest up and move slowly.'],'Lift your feet to make it harder.'],
+ ['Side plank','Obliques, hips',['Lie on your side with your elbow under your shoulder and your feet stacked.','Lift your hips so your body is a straight line.','Hold, then switch sides.'],'Drop your bottom knee to make it easier.'],
+ ['Cable seated row','Upper back, lats, biceps',['Sit tall, feet on the platform, holding the V-handle with arms straight.','Pull the handle to your stomach, elbows close, squeezing your shoulder blades.','Return slowly without rocking.'],null],
+ ['Shoulder press machine','Shoulders, triceps',['Set the seat so the handles are at shoulder height.','Press up until your arms are nearly straight.','Lower with control.'],null],
+ ['Lat pulldown machine','Lats, upper back, biceps',['Thighs under the pad, hands wider than your shoulders.','Lean back slightly and pull the bar to your upper chest, driving your elbows down.','Return slowly until your arms are straight.'],'Don\'t pull the bar behind your neck.'],
+ ['Pec fly machine','Chest',['Set the seat so the handles are at chest height.','With a slight bend in your elbows, bring your hands together in front of you in an arc.','Squeeze, then open slowly to a comfortable stretch.'],null],
+ ['Dumbbell lateral raises','Side shoulders',['Stand with dumbbells at your sides, elbows slightly bent.','Raise your arms out to the sides up to shoulder height, leading with your elbows.','Lower slowly.'],'Use light weights; this is a small muscle.'],
+ ['Cable face pulls','Rear shoulders, upper back',['Rope on a pulley at face height; hold the ends with palms facing in.','Pull toward your face, splitting your hands apart past your ears, elbows high.','Squeeze, then return slowly.'],null],
+ ['Dumbbell hammer curls','Biceps, forearms',['Dumbbells at your sides, palms facing each other.','Curl up without turning your wrists, elbows pinned.','Lower slowly.'],null],
+ ['Cable overhead triceps extension','Triceps',['Rope on a low pulley; face away from it with the rope behind your head.','Keep your elbows still and pointing forward, then straighten your arms up and forward.','Bend back slowly to a stretch.'],null],
+ ['Dumbbell Bulgarian split squats','Quads, glutes',['Back foot on a bench (laces down), front foot about 2 ft forward.','Lower straight down until your front thigh is about parallel.','Drive up through your front heel.'],'Hold the rack or a post for balance at first.'],
+ ['Leg press','Quads, glutes',['Feet shoulder-width in the middle of the platform.','Release the handles and lower until your knees are about 90°, keeping your lower back on the pad.','Press back up without locking your knees.'],null],
+ ['Cable curls','Biceps',['Straight bar on a low pulley, underhand grip.','Curl up with your elbows pinned at your sides.','Lower slowly.'],null],
+ ['Dumbbell skull crushers','Triceps',['Lie on a bench with dumbbells straight above your chest, palms facing each other.','Bend only at the elbows to lower the dumbbells beside your head.','Straighten your arms back up.'],'Keep your elbows pointing at the ceiling.'],
+ ['Assisted chin-ups','Lats, biceps',['Set the assist weight and kneel on the pad.','Underhand grip, shoulder-width, then pull until your chin clears the handles.','Lower all the way down slowly.'],null],
+ ['Push-ups','Chest, triceps, core',['Hands slightly wider than your shoulders, body in a straight line.','Lower your chest to just above the floor, elbows about 45°.','Push back up.'],'Hands on a bench makes it easier.'],
+ ['Dumbbell Arnold press','Shoulders',['Sit with dumbbells in front of your shoulders, palms facing you.','Press up while turning your palms to face forward.','Reverse the turn on the way down.'],null],
+ ['Cable chest fly','Chest',['Pulleys at shoulder height; take a handle in each hand and step forward.','With a slight elbow bend, bring your hands together in front of your chest.','Open slowly to a stretch.'],null],
+ ['Reverse pec deck','Rear shoulders, upper back',['Sit facing the pad with the handles at shoulder height.','Sweep your arms back and out to the sides, elbows slightly bent.','Squeeze, then return slowly.'],null],
+ ['Incline dumbbell curls','Biceps (long head)',['Bench at 45–60°, arms hanging straight down.','Curl up without moving your upper arms forward.','Lower all the way slowly.'],null],
+ ['Dumbbell shrugs','Upper traps',['Stand tall holding heavy dumbbells at your sides, arms straight.','Lift your shoulders straight up toward your ears as high as you can.','Pause and squeeze for 1–2 seconds, then lower slowly.'],'Don\'t roll your shoulders; straight up and down.'],
+ ['Smith machine shrugs','Upper traps',['Set the bar at mid-thigh height and grip it just outside your legs, arms straight.','Shrug your shoulders straight up toward your ears.','Squeeze for a second at the top, then lower slowly.'],'Keep your arms straight; your elbows don\'t bend.'],
+ ['Dumbbell farmer\'s carry','Traps, grip, core',['Pick up heavy dumbbells with a flat back, one in each hand.','Stand tall, shoulders back and down, and walk with short, steady steps.','Walk for the set time, then set the weights down carefully.'],'Pick a clear lane; go heavier when 40 s feels easy.'],
+ ['Cable triceps pushdowns','Triceps',['Rope or bar on a high pulley; elbows pinned at your sides.','Push down until your arms are straight.','Let it rise until your elbows reach about 90°.'],null]
+];
+const howFor=n=>HOW.find(h=>n.startsWith(h[0]));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function howHTML(n){const h=howFor(n);if(!h)return'';const q=encodeURIComponent(h[0]+' proper form');
+  return `<button type="button" class="hw" aria-expanded="false">How to ▾</button><div class="hp" hidden><div class="mu">${h[1].split(', ').map(m=>`<span>${esc(m)}</span>`).join('')}</div><ol>${h[2].map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${h[3]?`<p class="tipx">${esc(h[3])}</p>`:''}<a href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">Watch demo videos ↗</a></div>`}
+
+// ---- year plan: 4 quarters × (4 build, 4 strength, 4 peak, 1 deload) ----
+const PH={build:{n:'Build',c:'var(--blue)',main:'4×10',tip:'Muscle block: moderate weight, 10 reps a set on the main lifts. Once you get all 4×10 with good form, add weight next time.'},
+ str:{n:'Strength',c:'var(--red)',main:'5×5',tip:'Strength block: heavier weight, 5 reps a set, rest 2–3 min. Start about 10–15% heavier than your build weights.'},
+ peak:{n:'Peak',c:'var(--gold)',main:'5×3',tip:'Peak block: your heaviest weights, 3 reps a set. Keep 1 rep in reserve and end the set if form slips.'},
+ del:{n:'Deload',c:'var(--skip)',main:'3×8 light',tip:'Recovery week: about 60% of your usual weights and fewer sets. Let your body catch up before the next quarter.'}};
+const MAIN=new Set(['Smith machine bench press','Seated row machine','Smith machine squat','Smith machine Romanian deadlift','Leg press']);
+const MAINS=[];DAYS.forEach(d=>d.items.forEach((it,i)=>{if(MAIN.has(it[0]))MAINS.push([d,i])}));
+// Every lift that uses weight needs one logged before it can be ticked.
+const NOWT=/^(Warm-up|Cool-down|Drills|Build-ups|Sprint|Easy incline|Stretching|Plank|Side plank|Push-ups|Captain|Full rest)/;
+const wtd=n=>!NOWT.test(n);
+// What the logged number means, so it's never ambiguous.
+const unitFor=n=>/^Assisted/.test(n)?'lb of assist':/Russian twists/.test(n)?'lb (one dumbbell)':/^(Dumbbell|Incline dumbbell|Seated dumbbell)/.test(n)?'lb per dumbbell':/^Smith/.test(n)?'lb of plates, total of both sides':'lb on the machine';
+const phaseOf=n=>{const w=((n%13)+13)%13;return w<4?'build':w<8?'str':w<12?'peak':'del'};
+function planWeek(w){if(!log.start)return null;const n=Math.round((parse(w)-monOf(parse(log.start)))/6048e5);return n<0?null:n}
+function rxFor(it,w){const pw=planWeek(w);if(pw==null)return it[1];const p=phaseOf(pw);
+  if(MAIN.has(it[0]))return PH[p].main;
+  if(p==='del'){if(it[2])return it[1].replace(/(\d+) rounds/,(m,n)=>Math.ceil(n/2)+' rounds');return it[1].replace(/^\d+×/,'2×')}
+  return it[1];}
+function weightHist(k){const out=[];for(const w of Object.keys(log.weeks).sort()){if(log.start&&w<log.start)continue;const v=log.weeks[w].w&&log.weeks[w].w[k];if(v)out.push([w,v])}return out}
+function plan(){
+  const pw=planWeek(WEEK),wy=pw==null?-1:pw%52,yr=pw==null?0:Math.floor(pw/52);
+  document.getElementById('strip').innerHTML=Array.from({length:52},(_,i)=>`<i class="${i<wy?'past':''}${i===wy?' cur':''}" style="background:${PH[phaseOf(i)].c}"></i>`).join('');
+  const st=parse(log.start);
+  document.getElementById('pstart').textContent=(pw==null?'Plan starts ':'Plan started ')+st.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
+  const pwEl=document.getElementById('pw'),now=document.getElementById('pnow'),tip=document.getElementById('ptip');
+  if(pw==null){pwEl.textContent='Not started';now.textContent='';tip.textContent='Your plan begins the week of '+fmt(st)+'. Until then, train as listed.';return}
+  const p=phaseOf(pw),q=Math.floor(wy/13)+1,wb=pw%13;
+  pwEl.textContent='Week '+(wy+1)+' of 52'+(yr?' · Year '+(yr+1):'');
+  now.innerHTML=`<b>Quarter ${q}</b> · <span class="pill" style="background:${PH[p].c}">${PH[p].n}</span> ${p==='del'?'':'week '+(wb%4+1)+' of 4'}`;
+  let t=PH[p].tip;
+  if(wb===11)t+=' Test week: on your last session of each main lift, work up to a heavy set of 3 and log it. Next quarter builds from these numbers.';
+  if(wb===0&&pw>=13)t+=' New quarter: set your working weights about 5% above where you started last quarter.';
+  tip.textContent=t;
+}
+function lifts(){
+  document.getElementById('lifts').innerHTML='<span class="h">Lift</span><span class="h">Start</span><span class="h">Best</span><span class="h">Goal</span>'+MAINS.map(([d,i])=>{
+    const k=key(d,i),h=weightHist(k),s=h.length?h[0][1]:null,b=h.length?Math.max(...h.map(x=>x[1])):null,g=log.goals[k];
+    return `<span>${d.items[i][0].replace('Smith machine ','Smith ')}</span><b>${s??'—'}</b><b>${b??'—'}${s&&b>s?`<small>+${Math.round((b-s)/s*100)}%</small>`:''}</b><input type="number" inputmode="decimal" min="0" step="5" data-g="${k}" value="${g||''}" placeholder="lb" aria-label="Goal for ${d.items[i][0]}">`}).join('');
+}
+
+// ---- status helpers ----
+const isDone=(W,d)=>d.items.every((_,i)=>W.c[key(d,i)]);
+function status(w,d){ // done | skip | missed | open
+  const W=log.weeks[w]||{c:{},s:{}};
+  if(isDone(W,d))return'done';if(W.s[d.id])return'skip';
+  const date=ymd(addD(parse(w),DAYS.indexOf(d)));
+  return date<TODAY?'missed':'open';
+}
+
+// ---- day cards ----
+const main=document.getElementById('days');
+main.innerHTML=DAYS.map((d,di)=>`<details class="day${di===dow?' today':''}" id="d-${d.id}"${di===dow?' open':''}>
+<summary><span class="dn">${d.d}</span><span><h2>${d.name}${di===dow?'<span class="tag">Today</span>':''}${d.sp?'<span class="tag sp">Sprints</span>':''}</h2><span class="fc">${d.focus}</span></span><span class="cnt" id="c-${d.id}"></span></summary>
+<ul>${d.items.map((it,i)=>`<li><label><input type="checkbox" data-d="${di}" data-i="${i}"><span class="ex">${it[0]}</span><span class="rx" data-rx="${di}:${i}">${it[1]}</span></label>${wtd(it[0])?`<div class="wt"><span>${/^Assisted/.test(it[0])?'Assist weight':'Weight used'}</span><input type="number" inputmode="decimal" min="0" step="2.5" data-w="${di}:${i}" aria-label="Weight used for ${it[0]}, ${unitFor(it[0])}"><span>${unitFor(it[0])}</span><span class="wl" data-wl="${di}:${i}"></span><span class="wm">Add the weight to tick this off</span></div>`:''}${howHTML(it[0])}</li>`).join('')}
+${d.opt?'':`<li class="sk"><button type="button" class="skb" data-s="${d.id}" aria-pressed="false">Mark skipped</button></li>`}</ul></details>`).join('');
+
+const bb=document.getElementById('bb');
+function bar(n){
+  let p='';const cols=['var(--red)','var(--blue)','var(--red)'];
+  const L=[],R=[];for(let i=0;i<n;i++)(i%2?R:L).push(i);
+  const plate=(x,i)=>`<rect x="${x}" y="${18+(i>3?8:0)}" width="20" height="${84-(i>3?16:0)}" rx="4" fill="${cols[Math.floor(i/2)%3]}"/><rect x="${x+3}" y="${22+(i>3?8:0)}" width="4" height="${76-(i>3?16:0)}" rx="2" fill="#fff" opacity=".25"/>`;
+  p+=`<rect x="20" y="56" width="560" height="8" rx="4" fill="var(--mute)"/><rect x="150" y="52" width="10" height="16" rx="2" fill="var(--mute)"/><rect x="440" y="52" width="10" height="16" rx="2" fill="var(--mute)"/>`;
+  L.forEach((i,k)=>p+=plate(126-k*24,i));R.forEach((i,k)=>p+=plate(454+k*24,i));
+  p+=`<line x1="20" y1="110" x2="580" y2="110" stroke="var(--line)" stroke-width="2"/>`;
+  bb.innerHTML=p;
+}
+
+// ---- analytics ----
+function analytics(){
+  const weeks=Object.keys(log.weeks).filter(w=>w<=WEEK).sort();
+  const first=weeks[0]||WEEK;
+  let done=0,skip=0,missed=0,sets=0,sprints=0;const skipBy={};const dayDone={};
+  for(let m=parse(first);ymd(m)<=WEEK;m=addD(m,7)){
+    const w=ymd(m),W=log.weeks[w]||{c:{},s:{}};
+    sets+=Object.keys(W.c).length;
+    for(const d of WORK){
+      const s=status(w,d);
+      if(s==='done')done++;else if(s==='skip'){skip++;skipBy[d.d]=(skipBy[d.d]||0)+1}else if(s==='missed')missed++;
+      if(d.sp&&d.items.some((it,i)=>it[2]&&W.c[key(d,i)]))sprints++;
+      dayDone[d.id]=(dayDone[d.id]||0)+(s==='done'?1:0);
+    }
+  }
+  // streak: consecutive training days done, newest first; Sunday doesn't count; today only counts once finished
+  let streak=0;
+  for(let dt=now;ymd(dt)>=first;dt=addD(dt,-1)){
+    const d=DAYS[(dt.getDay()+6)%7];if(d.opt)continue;
+    const s=status(ymd(monOf(dt)),d);
+    if(s==='done')streak++;else if(ymd(dt)===TODAY&&s==='open')continue;else break;
+  }
+  const rate=done+skip+missed?Math.round(done/(done+skip+missed)*100):null;
+  const W=wk();const sprintWk=WORK.filter(d=>d.sp&&d.items.some((it,i)=>it[2]&&W.c[key(d,i)])).length;
+  const st=document.getElementById('stats');
+  st.innerHTML=[[streak,streak===1?'day streak':'day streak'],[rate===null?'—':rate+'%','show-up rate'],[done,'workouts done'],[sprintWk+'/2','sprints this week']]
+    .map(([b,s])=>`<div class="st"><b>${b}</b><span>${s}</span></div>`).join('');
+  // last 8 weeks
+  const cols=[],xl=[];
+  for(let k=7;k>=0;k--){
+    const m=addD(mon,-7*k),w=ymd(m);let dn=0,sk=0;
+    for(const d of WORK){const s=status(w,d);if(s==='done')dn++;else if(s==='skip')sk++}
+    cols.push(`<div class="col${k===0?' cur':''}" title="${fmt(m)}: ${dn} done, ${sk} skipped"><i class="s" style="height:${sk/6*100}%"></i><i class="d" style="height:${dn/6*100}%"></i></div>`);
+    xl.push(`<span>${fmt(m)}</span>`);
+  }
+  document.getElementById('cols').innerHTML=cols.join('');
+  document.getElementById('xl').innerHTML=xl.join('');
+  const most=Object.entries(skipBy).sort((a,b)=>b[1]-a[1])[0];
+  const best=WORK.map(d=>[d.name,dayDone[d.id]||0]).sort((a,b)=>b[1]-a[1])[0];
+  const nWeeks=Math.round((parse(WEEK)-parse(first))/6048e5)+1;
+  document.getElementById('facts').innerHTML=[
+    ['Days skipped',skip],['Days missed (not ticked or skipped)',missed],
+    ['Most-skipped day',most?most[0]+' ('+most[1]+'×)':'None yet'],
+    ['Most reliable day',best&&best[1]?best[0]+' ('+best[1]+'×)':'—'],
+    ['Sprint sessions, all time',sprints],['Sets ticked, all time',sets],
+    ['Average workouts a week',(done/nWeeks).toFixed(1)+' over '+nWeeks+' wk']
+  ].map(([a,b])=>`<li><span>${a}</span><b>${b}</b></li>`).join('');
+}
+
+let hub=()=>{};
+function render(){
+  const W=wk();let ticked=0,total=0,daysDone=0,skipped=0;
+  DAYS.forEach((d,di)=>{
+    const n=d.items.filter((_,i)=>W.c[key(d,i)]).length;
+    const s=d.opt?(isDone(W,d)?'done':'open'):status(WEEK,d);
+    const el=document.getElementById('d-'+d.id);
+    el.classList.toggle('done',s==='done');el.classList.toggle('skip',s==='skip');
+    document.getElementById('c-'+d.id).textContent=s==='skip'?'Skipped':n+'/'+d.items.length;
+    const b=el.querySelector('.skb');if(b){const on=!!W.s[d.id];b.textContent=on?'Skipped · undo':'Mark skipped';b.setAttribute('aria-pressed',on)}
+    if(!d.opt){ticked+=n;total+=d.items.length;if(s==='done')daysDone++;if(s==='skip')skipped++}
+  });
+  for(const c of main.querySelectorAll('input[type=checkbox]')){const d=DAYS[c.dataset.d];c.checked=!!W.c[key(d,+c.dataset.i)]}
+  for(const s of main.querySelectorAll('[data-rx]')){const[a,b]=s.dataset.rx.split(':').map(Number);s.textContent=rxFor(DAYS[a].items[b],WEEK)}
+  for(const x of main.querySelectorAll('[data-w]')){const[a,b]=x.dataset.w.split(':').map(Number);const k=key(DAYS[a],b);const prev=weightHist(k).filter(e=>e[0]<WEEK).pop();x.placeholder=prev?'last '+prev[1]:'lb';if(x!==document.activeElement)x.value=W.w[k]||''}
+  for(const s of main.querySelectorAll('[data-wl]')){const[a,b]=s.dataset.wl.split(':').map(Number);const nm=DAYS[a].items[b][0];const h=weightHist(key(DAYS[a],b)).filter(e=>e[0]<WEEK);if(!h.length){s.textContent='';continue}const as=/^Assisted/.test(nm);const best=as?Math.min(...h.map(e=>e[1])):Math.max(...h.map(e=>e[1]));s.textContent='· best '+best+(as?' (less assist = stronger)':'')}
+  document.getElementById('pd').textContent=daysDone+' of 6 days done'+(skipped?' · '+skipped+' skipped':'');
+  document.getElementById('pp').textContent=Math.round(ticked/total*100)+'%';
+  bar(Math.min(daysDone,6));
+  plan();
+  analytics();
+  lifts();
+  hub();
+}
+render();
+
+// ---- saving ----
+let ref=null,timer=null,saving=false,pending=false,dirty=false;
+const sync=document.getElementById('sync');
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(log))}catch(e){}}
+async function push(){
+  if(!ref)return;if(saving){pending=true;return}
+  saving=true;sync.textContent='Saving…';
+  try{await ref.set(log);sync.textContent='Saved to your account'}catch(e){sync.textContent='Saved on this device'}
+  saving=false;if(pending){pending=false;push()}
+}
+function changed(){dirty=true;saveLocal();render();clearTimeout(timer);timer=setTimeout(()=>{dirty=false;push()},600)}
+main.addEventListener('change',e=>{const t=e.target;
+  if(t.dataset&&t.dataset.w){t.closest('li').classList.remove('need');const[a,b]=t.dataset.w.split(':').map(Number);const k=key(DAYS[a],b);const W=wk();const v=parseFloat(t.value);if(v>0)W.w[k]=Math.round(v*10)/10;else delete W.w[k];changed();return}
+  if(!t.dataset||t.dataset.d==null)return;const dd=DAYS[t.dataset.d],ii=+t.dataset.i,k=key(dd,ii);const W=wk();
+  if(t.checked&&wtd(dd.items[ii][0])&&!W.w[k]){t.checked=false;const li=t.closest('li');li.classList.add('need');const x=li.querySelector('[data-w]');if(x)x.focus();return}
+  if(t.checked)W.c[k]=1;else delete W.c[k];changed()});
+main.addEventListener('click',e=>{const h=e.target.closest('.hw');if(!h)return;const p=h.nextElementSibling;const open=h.getAttribute('aria-expanded')!=='true';h.setAttribute('aria-expanded',open);h.textContent=open?'Hide ▴':'How to ▾';p.hidden=!open});
+main.addEventListener('click',e=>{const b=e.target.closest('.skb');if(!b)return;const W=wk();if(W.s[b.dataset.s])delete W.s[b.dataset.s];else W.s[b.dataset.s]=1;changed()});
+const ask=document.getElementById('ask');
+document.getElementById('clr').onclick=()=>ask.classList.add('on');
+document.getElementById('no').onclick=()=>ask.classList.remove('on');
+document.getElementById('yes').onclick=()=>{const keepW=wk().w;log.weeks[WEEK]={c:{},s:{},w:keepW};ask.classList.remove('on');changed()};
+const pdate=document.getElementById('pdate');
+document.getElementById('pchg').onclick=()=>{pdate.hidden=!pdate.hidden;pdate.value=log.start||WEEK;if(!pdate.hidden)pdate.focus()};
+pdate.onchange=()=>{if(!pdate.value)return;log.start=ymd(monOf(parse(pdate.value)));pdate.hidden=true;changed()};
+document.getElementById('lifts').addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.g;if(!k)return;const v=parseFloat(e.target.value);if(v>0)log.goals[k]=v;else delete log.goals[k];changed()});
+
+(async()=>{
+  try{
+    const db=await claude.use('db');const user=await claude.use('user');
+    if(!db||!user)return;const uid=await user.id();if(!uid)return;
+    const col=db.collection('data/users/'+uid);
+    const oldRef=col.doc('week-v3');
+    ref=col.doc('log-v1');
+    let migrated=false;
+    try{oldRef.onSnapshot(s=>{if(migrated||!s.exists)return;if(migrate(s.data())){migrated=true;saveLocal();render();push()}},()=>{})}catch(e){}
+    ref.onSnapshot(s=>{
+      if(saving||dirty||pending)return;
+      if(s.exists){
+        const remote=clean(s.data());let extra=false;
+        for(const w in log.weeks)if(!remote.weeks[w]&&(Object.keys(log.weeks[w].c).length||Object.keys(log.weeks[w].s).length)){remote.weeks[w]=log.weeks[w];extra=true}
+        if(!remote.start&&log.start){remote.start=log.start;extra=true}
+        if(!Object.keys(remote.goals).length&&Object.keys(log.goals).length){remote.goals=log.goals;extra=true}
+        log=remote;saveLocal();render();sync.textContent='Saved to your account';
+        if(extra)push();
+      }else if(!s.metadata||!s.metadata.fromCache){push()}
+    },()=>{});
+  }catch(e){}
+})();
+
+// ================= DAILY HUB: sleep, supplements, mind, trends =================
+// Private docs: daily-YYYY-MM {days:{date:day}}, supps-v1. Newest edit (u) wins per day.
+const $=i=>document.getElementById(i);
+const put=(el,h)=>{if(el._h===h)return;const f=el.contains(document.activeElement)&&document.activeElement.id;el._h=h;el.innerHTML=h;if(f&&$(f))$(f).focus()};
+const SUPS=[
+ {id:'creatine',n:'Creatine monohydrate',d:'3–5 g',w:'wo',on:1,why:'The best-supported choice for lifting and sprints. Take it every day, rest days included; the time of day matters little.',c:'Expect 2–4 lb of water weight in the first month. Drink plenty of water. Ask a doctor first if you have kidney problems.'},
+ {id:'protein',n:'Protein powder',d:'20–40 g',w:'wo',on:1,why:'Only to fill the gap when meals miss your daily target of about 0.7–0.9 g per lb. If food covers it, tick it off.'},
+ {id:'vitd',n:'Vitamin D3',d:'600–800 IU',w:'am',on:1,why:'Useful in winter or if you get little sun. A blood test shows whether you need more.',c:'Stay under 4,000 IU a day from all sources unless a doctor directs otherwise.'},
+ {id:'mag',n:'Magnesium (glycinate or citrate)',d:'100–200 mg',w:'pm',on:1,why:'Covers a common diet gap. It may help sleep if you run low, but the evidence is modest.',c:'Stay at or under 350 mg a day from supplements. Avoid with kidney disease unless a doctor approves. Keep it apart from some antibiotics and bone medicines; ask your pharmacist about timing.'},
+ {id:'ash',n:'Ashwagandha root extract',d:'300 mg',w:'pm',on:0,why:'The one here with trial evidence for lower stress and cortisol, usually at 300–600 mg a day for 6–8 weeks. Try sleep and meditation first.',c:'Stop by 3 months; longer use is not well studied. Rare liver injury and thyroid changes are reported. Avoid if pregnant or breastfeeding, or with liver, thyroid or hormone-sensitive prostate conditions. Check with a pharmacist if you take thyroid, diabetes, blood pressure, sedative or immune medicines. Stop and get medical help for yellow skin or eyes, or dark urine.'},
+ {id:'caf',n:'Caffeine',d:'100–200 mg',w:'wo',tr:1,on:0,why:'An optional boost 15–60 minutes before training. It helps lifting and sprints less than endurance, and it can cost you sleep.',c:'None after noon. Stay under 400 mg a day, counting coffee and pre-workout. Skip it if you have a heart condition or feel anxious.'},
+ {id:'omega',n:'Omega-3 fish oil',d:'Per label',w:'am',on:0,why:'Consider it if you rarely eat fish. Two fish meals a week is the better first step.',c:'Ask a doctor first if you take blood thinners or have an irregular heartbeat.'}];
+const WHEN={am:'Morning, with food',wo:'Around your workout',pm:'Evening'};
+const DL='lmw-daily-v1',SL='lmw-supps-v1',TL='lmw-timer-v1';
+const num=(v,a,b)=>{v=parseFloat(v);return v>=a&&v<=b?Math.round(v*100)/100:undefined};
+const isD=s=>/^\d{4}-\d\d-\d\d$/.test(s);
+function cleanDay(o){const r={u:+(o&&o.u)||0};if(!o)return r;const S=(k,v)=>{if(v!==undefined)r[k]=v};
+  S('sl',num(o.sl,0,24));S('m',num(o.m,0,600));S('wt',num(o.wt,1,1000));S('hr',num(o.hr,20,250));for(const k of['q','st','en'])S(k,num(o[k],1,5));
+  for(const k of['bd','wk'])if(/^\d\d:\d\d$/.test(o[k]))r[k]=o[k];if(o.nt)r.nt=String(o.nt).slice(0,500);
+  if(o.s&&typeof o.s==='object'){r.s={};for(const k in o.s)if(o.s[k])r.s[k]=1}if(o.t>0)r.t=+o.t;return r}
+function cleanSup(o){o=o||{};return{u:+o.u||0,on:Object.assign({},o.on),dose:Object.assign({},o.dose),custom:(Array.isArray(o.custom)?o.custom:[]).filter(c=>c&&c.id&&c.n).map(c=>({id:String(c.id),n:String(c.n).slice(0,60),d:String(c.d||'').slice(0,60),w:WHEN[c.w]?c.w:'am'}))}}
+const readLS=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+const writeLS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let days={},sup=cleanSup(readLS(SL)),cur=TODAY,view='today',range=30,shown=14;
+{const o=readLS(DL)||{};for(const k in o)if(isD(k))days[k]=cleanDay(o[k])}
+const allSup=()=>SUPS.concat(sup.custom);
+const isOn=s=>s.id in sup.on?!!sup.on[s.id]:s.on!==0;
+const doseOf=s=>sup.dose[s.id]||s.d;
+const planOf=k=>DAYS[(parse(k).getDay()+6)%7];
+const due=k=>allSup().filter(s=>isOn(s)&&!(s.tr&&planOf(k).opt));
+const has=d=>!!d&&(['sl','q','m','st','en','wt','hr','nt'].some(k=>d[k]!==undefined)||Object.keys(d.s||{}).length>0);
+const supPct=(d,k)=>{if(!d||!d.s||!d.t)return null;return Math.min(1,Object.keys(d.s).length/d.t)};
+const nice=(k,o)=>parse(k).toLocaleDateString(undefined,o||{weekday:'short',month:'short',day:'numeric'});
+function work(k){const d=planOf(k),w=ymd(monOf(parse(k))),W=log.weeks[w]||{c:{},s:{}};return{d,n:d.items.filter((_,i)=>W.c[key(d,i)]).length,s:d.opt?'rest':status(w,d)}}
+
+// ---- save ----
+let hcol=null,hready=false,hbusy=false,htimer=null;const hdirty=new Set();
+const hsync=t=>$('t-sync').textContent=t;
+const retry=()=>{clearTimeout(htimer);htimer=setTimeout(hpush,700)};
+async function hpush(){
+  if(!hcol||!hready||hbusy||!hdirty.size)return;hbusy=true;let ok=true;hsync('Saving…');
+  for(const id of[...hdirty]){hdirty.delete(id);
+    try{if(id==='supps-v1')await hcol.doc(id).set(JSON.parse(JSON.stringify(sup)));
+      else{const o={};for(const k in days)if('daily-'+k.slice(0,7)===id)o[k]=days[k];await hcol.doc(id).set({days:JSON.parse(JSON.stringify(o))})}
+    }catch(e){hdirty.add(id);ok=false;break}}
+  hbusy=false;hsync(ok?'Saved to your account':'Saved on this device. It will sync with your next change.');if(ok&&hdirty.size)retry()}
+function saveDay(k,fn){const d=JSON.parse(JSON.stringify(days[k]||{}));fn(d);d.u=Date.now();days[k]=cleanDay(d);writeLS(DL,days);hdirty.add('daily-'+k.slice(0,7));hub();retry()}
+function saveSup(fn){fn(sup);sup.u=Date.now();writeLS(SL,sup);hdirty.add('supps-v1');hub();retry()}
+function hmerge(id,data){
+  if(id==='supps-v1'){const r=cleanSup(data);if(r.u>sup.u){sup=r;writeLS(SL,sup)}else if(r.u<sup.u)hdirty.add(id);return}
+  if(!/^daily-\d{4}-\d\d$/.test(id))return;const R=(data&&data.days)||{};
+  for(const k in R)if(isD(k)){const r=cleanDay(R[k]);if(!days[k]||r.u>days[k].u)days[k]=r}
+  for(const k in days)if('daily-'+k.slice(0,7)===id&&(!R[k]||(+R[k].u||0)<days[k].u))hdirty.add(id);
+  writeLS(DL,days)}
+(async()=>{try{
+  const db=await claude.use('db'),user=await claude.use('user');if(!db||!user)return;const uid=await user.id();if(!uid)return;
+  hcol=db.collection('data/users/'+uid);
+  hcol.onSnapshot(s=>{const live=!(s.metadata&&s.metadata.fromCache);const seen=new Set();
+    s.docs.forEach(x=>{seen.add(x.id);hmerge(x.id,x.data())});
+    if(live&&!hready){hready=true;for(const k in days)if(!seen.has('daily-'+k.slice(0,7)))hdirty.add('daily-'+k.slice(0,7));if(sup.u&&!seen.has('supps-v1'))hdirty.add('supps-v1')}
+    hub();if(live&&!hdirty.size)hsync('Saved to your account');if(hdirty.size)retry()},()=>{});
+}catch(e){}})();
+
+// ---- views ----
+const VIEWS=['today','train','supplements','mind','trends'];
+function show(v,top){view=VIEWS.includes(v)?v:'today';VIEWS.forEach(x=>$('v-'+x).hidden=x!==view);
+  document.querySelectorAll('.nav a').forEach(a=>a.hash==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));hub();if(top)scrollTo(0,0)}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const v=a.hash.slice(1);if(!VIEWS.includes(v))return;e.preventDefault();try{history.replaceState(null,'','#'+v)}catch(_){}show(v,true)});
+addEventListener('hashchange',()=>show(location.hash.slice(1),true));
+// A new day started while the app was open: reload so every date is right.
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ymd(new Date())!==TODAY)location.reload()});
+
+// ---- today ----
+document.querySelectorAll('[data-r]').forEach(g=>{g.innerHTML=[1,2,3,4,5].map(n=>`<button type="button" data-n="${n}" aria-pressed="false">${n}</button>`).join('');
+  g.onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=g.dataset.r,n=+b.dataset.n;saveDay(cur,d=>{if(d[f]===n)delete d[f];else d[f]=n})}});
+const FIELDS={bd:'t-bd',wk:'t-wk',sl:'t-sl',m:'t-m',wt:'t-wt',hr:'t-hr',nt:'t-nt'};
+const step=n=>{cur=ymd(addD(parse(cur),n));if(cur>TODAY)cur=TODAY;if(document.activeElement)document.activeElement.blur();today()};
+$('t-prev').onclick=()=>step(-1);$('t-next').onclick=()=>step(1);
+for(const f in FIELDS)$(FIELDS[f]).addEventListener('change',e=>{const v=e.target.value;saveDay(cur,d=>{if(v==='')delete d[f];else d[f]=v;
+  if((f==='bd'||f==='wk')&&d.bd&&d.wk){const M=s=>s.split(':').reduce((a,b)=>a*60+ +b,0);d.sl=((M(d.wk)-M(d.bd)+1440)%1440)/60}})});
+const line=(s,k,on)=>`<li><label><input type="checkbox" id="tk-${esc(s.id)}" data-sup="${esc(s.id)}"${on?' checked':''}><span class="ex">${esc(s.n)}</span><span class="rx">${esc(doseOf(s))}</span></label></li>`;
+$('t-su').addEventListener('change',e=>{const id=e.target.dataset.sup;if(!id)return;const on=e.target.checked;saveDay(cur,d=>{d.s=d.s||{};if(on)d.s[id]=1;else delete d.s[id];d.t=due(cur).length;const ids=new Set(due(cur).map(s=>s.id));for(const k in d.s)if(!ids.has(k))delete d.s[k]})});
+function today(){
+  const d=days[cur]||{},w=work(cur),L=due(cur),tk=L.filter(s=>d.s&&d.s[s.id]).length;
+  const back=Math.round((parse(TODAY)-parse(cur))/864e5);
+  $('t-title').textContent=back===0?'Today':back===1?'Yesterday':nice(cur,{month:'short',day:'numeric'});
+  $('t-next').disabled=back===0;$('t-sub').textContent=nice(cur,{weekday:'long',month:'long',day:'numeric'});
+  for(const f in FIELDS){const x=$(FIELDS[f]);if(x!==document.activeElement||f==='sl')x.value=d[f]??''}
+  document.querySelectorAll('[data-r]').forEach(g=>[...g.children].forEach(b=>b.setAttribute('aria-pressed',d[g.dataset.r]===+b.dataset.n)));
+  const tr=w.s==='rest'?'Rest':w.s==='done'?'Done':w.s==='skip'?'Skip':w.n+'/'+w.d.items.length;
+  const C=[['Sleep',d.sl!==undefined?+d.sl.toFixed(1)+'h':'–',d.sl!==undefined,'#2459c9'],['Train',tr,w.s==='done'||w.s==='rest','#c92d21'],['Supps',tk+'/'+L.length,L.length>0&&tk===L.length,'#1d7a46'],['Mind',d.m?d.m+'m':'–',d.m>0,'#8a5b00'],['Stress',d.st||'–',!!d.st,'#5d5d5a']];
+  put($('t-five'),C.map(c=>`<div class="${c[2]?'on':''}"${c[2]?` style="background:${c[3]}"`:''}><b>${c[1]}</b>${c[0]}</div>`).join(''));
+  $('t-slh').textContent=d.sl===undefined?'Night before':d.sl>=7?'7 hours reached':'Under 7 hours';
+  $('t-trs').textContent=w.s==='rest'?'Rest day':w.s==='done'?'Done':w.s==='skip'?'Skipped':w.n+' of '+w.d.items.length+' done';$('t-tr').textContent=w.d.focus;
+  $('t-sus').textContent=tk+' of '+L.length;
+  put($('t-su'),L.length?Object.keys(WHEN).map(g=>{const x=L.filter(s=>s.w===g);return x.length?`<p class="when">${WHEN[g]}</p><ul class="sup">${x.map(s=>line(s,cur,d.s&&d.s[s.id])).join('')}</ul>`:''}).join(''):'<p class="note">Nothing turned on. Choose your supplements in the Supps tab.</p>');
+}
+
+// ---- supplements ----
+function supps(){
+  const cut=ymd(addD(now,-120)),ash=Object.keys(days).filter(k=>k>=cut&&days[k].s&&days[k].s.ash).length;
+  put($('s-list'),allSup().map(s=>{const on=isOn(s),my=!s.why;return`<div class="sc"><header><h3>${esc(s.n)}</h3><button type="button" class="sw" id="sw-${esc(s.id)}" data-sw="${esc(s.id)}" aria-pressed="${on}" aria-label="${esc(s.n)}">${on?'On':'Off'}</button></header><p><b>${esc(s.d)}</b> · ${WHEN[s.w]}${s.tr?' · training days only':''}</p>${my?'':`<p>${s.why}</p>`}${s.c?`<p class="cau">${s.c}</p>`:''}${s.id==='ash'&&ash?`<p><b>${ash} days taken in the last 120.${ash>=80?' Time to stop and take a break.':''}</b></p>`:''}${on?`<label class="f">My dose<input id="ds-${esc(s.id)}" data-ds="${esc(s.id)}" maxlength="60" value="${esc(doseOf(s))}"></label>`:''}${my?`<button type="button" class="lnk" data-rm="${esc(s.id)}">Remove</button>`:''}</div>`}).join(''))}
+$('s-list').addEventListener('click',e=>{const a=e.target.closest('[data-sw]'),r=e.target.closest('[data-rm]');
+  if(a){const s=allSup().find(x=>x.id===a.dataset.sw);const v=!isOn(s);saveSup(o=>o.on[s.id]=v)}
+  if(r)saveSup(o=>o.custom=o.custom.filter(c=>c.id!==r.dataset.rm))});
+$('s-list').addEventListener('change',e=>{const id=e.target.dataset.ds;if(id)saveSup(o=>{const v=e.target.value.trim();if(v)o.dose[id]=v;else delete o.dose[id]})});
+$('s-form').onsubmit=e=>{e.preventDefault();const n=$('s-n').value.trim();if(!n)return;saveSup(o=>o.custom.push({id:'c'+Date.now(),n,d:$('s-d').value.trim(),w:$('s-w').value}));e.target.reset()};
+{const h=window.claude&&claude.hot,F=['s-n','s-d','s-w'];if(h&&h.snapshot)h.snapshot(()=>({f:F.map(i=>$(i).value)}));if(h&&h.ready)h.ready(d=>{if(d&&Array.isArray(d.f))F.forEach((i,j)=>{if(d.f[j])$(i).value=d.f[j]})})}
+
+// ---- mind ----
+let tm=readLS(TL),dur=10,tick=null,phase='';
+const DUR=[3,5,10,15],clock=s=>Math.floor(s/60)+':'+pad(Math.floor(s%60));
+const setTm=v=>{tm=v;if(v)writeLS(TL,v);else try{localStorage.removeItem(TL)}catch(e){}};
+function endSession(min,msg){const k=tm.date;clearInterval(tick);tick=null;setTm(null);phase='';$('m-orb').style.cssText='';$('m-cue').textContent=min?'Done':'Ready';if(min>0)saveDay(k,d=>d.m=(d.m||0)+min);$('m-msg').textContent=msg;mind()}
+function beat(){const el=(Date.now()-tm.at)/1000,left=tm.dur*60-el;if(left<=0)return endSession(tm.dur,tm.dur+' minutes added to your log.');
+  const p=el%10<4?'Breathe in':'Breathe out';if(p!==phase){phase=p;$('m-orb').style.cssText=p==='Breathe in'?'transition-duration:4s;transform:scale(2.2)':'transition-duration:6s;transform:scale(1)'}
+  $('m-cue').textContent=p;$('m-left').textContent=clock(Math.ceil(left))}
+$('m-dur').onclick=e=>{const b=e.target.closest('button');if(b&&!tm){dur=+b.dataset.m;$('m-cue').textContent='Ready';mind()}};
+$('m-go').onclick=()=>{if(tm){const m=Math.floor((Date.now()-tm.at)/6e4);endSession(m,m?m+' min added to your log.':'Stopped before one minute, so nothing was logged.')}else{setTm({at:Date.now(),dur,date:TODAY});$('m-msg').textContent='In for 4 seconds, out for 6. Leaving this tab keeps the timer going.';mind()}};
+function streakM(){let n=0,k=now;if(!((days[TODAY]||{}).m>0))k=addD(k,-1);while((days[ymd(k)]||{}).m>0){n++;k=addD(k,-1)}return n}
+function mind(){const n=streakM();$('m-sub').textContent=((days[TODAY]||{}).m||0)+' min today · '+n+'-day streak';
+  put($('m-dur'),DUR.map(m=>`<button type="button" id="md-${m}" data-m="${m}" aria-pressed="${m===(tm?tm.dur:dur)}"${tm?' disabled':''}>${m} min</button>`).join(''));
+  $('m-go').textContent=tm?'End session':'Start';if(!tm)$('m-left').textContent=clock(dur*60);else if(!tick){tick=setInterval(beat,250);beat()}}
+
+// ---- trends ----
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const f1=v=>v===null?'–':String(+v.toFixed(1));
+const span=(n,off)=>Array.from({length:n},(_,i)=>ymd(addD(now,-(off||0)-n+1+i)));
+const vals=(ks,f)=>ks.map(k=>f(days[k]||{},k)).filter(v=>v!==undefined&&v!==null);
+function trends(){
+  put($('r-rng'),[7,30,90,365].map(n=>`<button type="button" id="rg-${n}" data-n="${n}" aria-pressed="${n===range}">${n===365?'Year':n+' days'}</button>`).join(''));
+  const A=span(range),B=span(range,range),firstW=Object.keys(log.weeks).sort()[0]||WEEK;
+  const G=[['Sleep',d=>d.sl,'h',1],['Stress',d=>d.st,'/5',-1],['Energy',d=>d.en,'/5',1],['Sleep quality',d=>d.q,'/5',1],['Resting heart rate',d=>d.hr,' bpm',-1],['Body weight',d=>d.wt,' lb',0]];
+  const wd=ks=>ks.filter(k=>k>=firstW&&work(k).s==='done').length;
+  const T=G.map(([n,f,u,dir])=>{const a=avg(vals(A,f)),b=avg(vals(B,f));let c='';if(a!==null&&b!==null){const x=a-b;c=Math.abs(x)<.05?'same as before':(x>0?'up ':'down ')+f1(Math.abs(x))+(dir&&x*dir>0?', better':'')}return[a===null?'–':f1(a)+u,'avg '+n.toLowerCase(),c]});
+  T.push([wd(A),'workouts done','']);T.push([vals(A,d=>d.m).reduce((a,b)=>a+b,0),'min meditated','']);
+  put($('r-stats'),T.map(t=>`<div class="st"><b>${t[0]}</b><span>${t[1]}${t[2]?'<br>'+t[2]:''}</span></div>`).join(''));
+  // Year view groups by week so bars stay readable.
+  const size=range===365?7:1,bins=[];for(let i=A.length;i>0;i-=size)bins.unshift(A.slice(Math.max(0,i-size),i));
+  const chart=(t,f,max,color,goal,sum,zero)=>{const raw=bins.map(b=>{const v=vals(b,f);return v.length?avg(v):null}),v=raw.filter(x=>x!==null);const top=max||Math.max(goal||1,...v)*1.1;
+    return`<section class="box"><div class="bh"><h2>${t}</h2><span>${v.length?sum(vals(A,f)):'Nothing logged yet'}</span></div><div class="ch" role="img" aria-label="${t}, ${v.length} bars with data">${goal?`<u style="bottom:${goal/top*100}%"></u>`:''}${raw.map((x,i)=>`<i title="${nice(bins[i][0])}: ${x===null?'no entry':f1(x)}" style="height:${x===null?0:Math.max(2,Math.min(100,x/top*100))}%;background:${color}"></i>`).join('')}</div><div class="cx"><span>${nice(A[0],{month:'short',day:'numeric'})}</span>${goal?`<span>Dashed line: ${zero}</span>`:''}<span>Today</span></div></section>`};
+  put($('r-charts'),chart('Sleep',d=>d.sl,0,'var(--blue)',7,v=>v.filter(x=>x>=7).length+' of '+v.length+' nights at 7+ h','7 h')
+   +chart('Stress',d=>d.st,5,'var(--red)',0,v=>v.filter(x=>x<=2).length+' of '+v.length+' calm days (1–2)')
+   +chart('Meditation',d=>d.m||undefined,0,'var(--gold)',10,v=>v.length+' of '+range+' days','10 min')
+   +chart('Supplements taken',(d,k)=>{const p=supPct(d,k);return p===null?null:p*100},100,'var(--ok)',0,v=>Math.round(avg(v))+'% on logged days'));
+  // patterns, over everything logged
+  const K=Object.keys(days).filter(k=>k<=TODAY&&has(days[k])),NEED=5;
+  const cmp=(test,f,keep)=>{const a=[],b=[];for(const k of K){const d=days[k];if(keep&&!keep(k,d))continue;const v=f(d,k);if(v===undefined||v===null)continue;(test(d,k)?a:b).push(v)}return[a,b]};
+  const isW=k=>k>=firstW&&!planOf(k).opt&&k<TODAY;
+  const P=[['Stress and meditation',cmp(d=>d.m>0,d=>d.st),(x,y)=>`Stress averages <b>${f1(x)}</b> on days you meditate and <b>${f1(y)}</b> on days you don't.`],
+   ['Energy and sleep',cmp(d=>d.sl>=7,d=>d.en,(k,d)=>d.sl!==undefined),(x,y)=>`Energy averages <b>${f1(x)}</b> after 7+ hours of sleep and <b>${f1(y)}</b> after less.`],
+   ['Workouts and sleep',cmp(d=>d.sl>=7,(d,k)=>work(k).s==='done'?100:0,(k,d)=>d.sl!==undefined&&isW(k)),(x,y)=>`You finish <b>${Math.round(x)}%</b> of workouts after 7+ hours of sleep and <b>${Math.round(y)}%</b> after less.`],
+   ['Stress and training',cmp((d,k)=>work(k).s==='done',d=>d.st,k=>isW(k)),(x,y)=>`Stress averages <b>${f1(x)}</b> on days you finish your workout and <b>${f1(y)}</b> on days you don't.`]];
+  put($('r-ins'),P.map(([n,[a,b],t])=>`<li>${a.length>=NEED&&b.length>=NEED?t(avg(a),avg(b)):`${n}: needs ${NEED} days of each kind to compare (${Math.min(a.length,NEED)} and ${Math.min(b.length,NEED)} so far).`}</li>`).join(''));
+  const H=[...new Set(K.concat(span(120).filter(k=>k>=firstW&&work(k).n)))].sort().reverse();
+  $('r-more').hidden=H.length<=shown;
+  const txt=k=>{const d=days[k]||{},w=work(k),o=[];if(d.sl!==undefined)o.push(f1(d.sl)+' h sleep');if(w.s==='done')o.push('workout done');else if(w.s==='skip')o.push('workout skipped');else if(w.s!=='rest'&&w.n)o.push(w.n+'/'+w.d.items.length+' exercises');if(d.t&&d.s)o.push(Object.keys(d.s).length+'/'+d.t+' supps');if(d.m)o.push(d.m+' min mind');if(d.st)o.push('stress '+d.st);if(d.nt)o.push('“'+esc(d.nt)+'”');return o.join(' · ')||'Logged'};
+  put($('r-hist'),H.slice(0,shown).map(k=>`<button type="button" class="hrow" data-k="${k}"><b>${nice(k,{month:'short',day:'numeric'})}</b><span>${txt(k)}</span><span aria-hidden="true">›</span></button>`).join('')||'<p class="note">Your days will show up here once you log one.</p>');
+}
+$('r-rng').onclick=e=>{const b=e.target.closest('button');if(b){range=+b.dataset.n;trends()}};
+$('r-more').onclick=()=>{shown+=30;trends()};
+$('r-hist').onclick=e=>{const b=e.target.closest('[data-k]');if(b){cur=b.dataset.k;try{history.replaceState(null,'','#today')}catch(_){}show('today',true)}};
+hub=()=>{if(view==='today')today();else if(view==='supplements')supps();else if(view==='mind')mind();else if(view==='trends')trends()};
+if(tm&&!(tm.at>0&&tm.dur>0&&isD(tm.date)))setTm(null);
+if(tm)mind();
+show(location.hash.slice(1));
+}
+</script>
+</body>
+</html>
