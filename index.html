@@ -43,6 +43,8 @@ button{font:inherit;color:inherit}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .f{display:block;font-size:14px;color:var(--mute)}
 .f input,.f select,.f textarea{display:block;width:100%;min-height:44px;margin-top:3px;padding:8px;font:16px Barlow,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+input[type=time],input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;overflow:hidden;text-align:left}input::-webkit-date-and-time-value{text-align:left;margin:0}
+.f input[type=time]{height:40px;min-height:40px;padding:4px 8px;font-size:16px}@media(max-width:600px){.f input[type=time]::-webkit-calendar-picker-indicator{margin:0;padding:0;width:16px}}
 .rate{margin-top:12px}.rate>span{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
 .rate div{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:4px}
 .rate button{min-height:44px;border-radius:9px;border:1px solid var(--line);background:var(--bg);font:700 19px "Barlow Condensed";cursor:pointer}
@@ -66,9 +68,12 @@ button{font:inherit;color:inherit}
   <section class="box"><div class="bh"><h2>Mind</h2></div>
     <div class="g2" style="align-items:end"><label class="f">Minutes meditated<input type="number" id="t-m" inputmode="numeric" min="0" max="600" step="1"></label><a class="btn go" href="#mind" style="display:grid;place-items:center;text-decoration:none">Start</a></div>
     <div class="rate"><span><b>Stress</b><i>1 calm, 5 high</i></span><div data-r="st" role="group" aria-label="Stress"></div></div></section>
+  <section class="box"><div class="bh"><h2>Body</h2><span>Weekly is plenty</span></div>
+    <label class="f">Weight (lb)<input type="number" id="t-wt" inputmode="decimal" min="0" max="1000" step="0.1"></label>
+    <details class="more"><summary>Measurements (inches, monthly)</summary><div class="g2"><label class="f">Chest<input type="number" id="t-ch" inputmode="decimal" min="0" max="100" step="0.25"></label><label class="f">Waist<input type="number" id="t-wa" inputmode="decimal" min="0" max="100" step="0.25"></label><label class="f">Upper arm<input type="number" id="t-ar" inputmode="decimal" min="0" max="100" step="0.25"></label><label class="f">Thigh<input type="number" id="t-th" inputmode="decimal" min="0" max="100" step="0.25"></label></div><p class="note">Same time of day, muscles relaxed, tape snug but not tight. Waist at the belly button; arm and thigh at the widest part, same side each time.</p></details></section>
   <details class="box more"><summary>More to log (optional)</summary>
     <div class="rate"><span><b>Energy</b><i>1 low, 5 strong</i></span><div data-r="en" role="group" aria-label="Energy"></div></div>
-    <div class="g2" style="margin-top:12px"><label class="f">Body weight (lb)<input type="number" id="t-wt" inputmode="decimal" min="0" max="1000" step="0.1"></label><label class="f">Resting heart rate<input type="number" id="t-hr" inputmode="numeric" min="0" max="250"></label></div>
+    <div style="margin-top:12px"><label class="f">Resting heart rate<input type="number" id="t-hr" inputmode="numeric" min="0" max="250"></label></div>
     <label class="f" style="margin-top:8px">Note<textarea id="t-nt" rows="2" maxlength="500"></textarea></label></details>
   <p class="note" id="t-sync">Saved on this device</p>
 </div>
@@ -106,15 +111,21 @@ button{font:inherit;color:inherit}
 </div>
 
 <style>
-.rng{display:flex;gap:6px;margin:12px 0}.rng button{min-height:44px;padding:0 13px;white-space:nowrap;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;cursor:pointer}.rng button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ln{display:block;width:100%;height:130px;border-bottom:1px solid var(--line)}.rng{flex-wrap:wrap;display:flex;gap:6px;margin:12px 0}.rng button{min-height:44px;padding:0 13px;white-space:nowrap;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;cursor:pointer}.rng button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .ch{position:relative;display:flex;align-items:flex-end;gap:1px;height:92px;border-bottom:1px solid var(--line)}.ch i{flex:1;border-radius:3px 3px 0 0}.ch u{position:absolute;left:0;right:0;border-top:1px dashed var(--mute)}
 .cx{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
 .hrow{display:grid;grid-template-columns:78px minmax(0,1fr) 20px;gap:8px;align-items:center;width:100%;min-height:52px;padding:8px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left;cursor:pointer;font-size:14px}.hrow b{font-size:15px}
 </style>
 <div class="view" id="v-stats" hidden>
   <h1>Stats</h1>
-  <div class="rng" id="k-seg" role="group" aria-label="Which stats"><button type="button" id="k-h" aria-pressed="true">Health</button><button type="button" id="k-s" aria-pressed="false">Sleep</button><button type="button" id="k-w" aria-pressed="false">Workouts</button></div>
+  <div class="rng" id="k-seg" role="group" aria-label="Which stats"><button type="button" id="k-h" aria-pressed="true">Health</button><button type="button" id="k-s" aria-pressed="false">Sleep</button><button type="button" id="k-b" aria-pressed="false">Body</button><button type="button" id="k-w" aria-pressed="false">Workouts</button></div>
   <div class="rng" id="r-rng" role="group" aria-label="Range"></div>
+  <div id="k-body" hidden>
+  <div class="stats" id="b-stats"></div>
+  <section class="box"><div class="bh"><h2 id="b-t">Weight</h2><span id="b-s"></span></div><div class="rng" id="b-pick" role="group" aria-label="Which measurement" style="margin:0 0 10px"></div><div id="b-chart"></div></section>
+  <section class="box"><h2>Recent entries</h2><p class="note">Tap one to open or fix it.</p><div id="b-hist"></div></section>
+  <p class="note">Go by the trend over a few weeks. Food, water and creatine can move weight a few pounds.</p>
+  </div>
   <div id="k-sleep" hidden>
   <div class="stats" id="z-stats"></div>
   <div id="z-charts"></div>
@@ -603,7 +614,7 @@ const DL='lmw-daily-v1',SL='lmw-supps-v1',TL='lmw-timer-v1';
 const num=(v,a,b)=>{v=parseFloat(v);return v>=a&&v<=b?Math.round(v*100)/100:undefined};
 const isD=s=>/^\d{4}-\d\d-\d\d$/.test(s);
 function cleanDay(o){const r={u:+(o&&o.u)||0};if(!o)return r;const S=(k,v)=>{if(v!==undefined)r[k]=v};
-  S('sl',num(o.sl,0,24));S('m',num(o.m,0,600));S('wt',num(o.wt,1,1000));S('hr',num(o.hr,20,250));for(const k of['q','st','en'])S(k,num(o[k],1,5));
+  S('sl',num(o.sl,0,24));S('m',num(o.m,0,600));S('wt',num(o.wt,1,1000));S('hr',num(o.hr,20,250));for(const k of['ch','wa','ar','th'])S(k,num(o[k],1,100));for(const k of['q','st','en'])S(k,num(o[k],1,5));
   for(const k of['bd','wk'])if(/^\d\d:\d\d$/.test(o[k]))r[k]=o[k];if(o.nt)r.nt=String(o.nt).slice(0,500);
   if(o.s&&typeof o.s==='object'){r.s={};for(const k in o.s)if(o.s[k])r.s[k]=1}if(o.t>0)r.t=+o.t;return r}
 function cleanSup(o){o=o||{};return{u:+o.u||0,on:Object.assign({},o.on),dose:Object.assign({},o.dose),time:Object.fromEntries(Object.entries(o.time||{}).filter(e=>/^\d\d:\d\d$/.test(e[1]))),custom:(Array.isArray(o.custom)?o.custom:[]).filter(c=>c&&c.id&&c.n).map(c=>({id:String(c.id),n:String(c.n).slice(0,60),d:String(c.d||'').slice(0,60),w:WHEN[c.w]?c.w:'am'}))}}
@@ -619,7 +630,7 @@ const noteOf=s=>s.m&&timeOf(s)===s.at?s.m:'';
 const t12=t=>{const[h,m]=t.split(':');return(h%12||12)+':'+m+(h<12?' AM':' PM')};
 const planOf=k=>DAYS[(parse(k).getDay()+6)%7];
 const due=k=>allSup().filter(s=>isOn(s)&&!(s.tr&&planOf(k).opt));
-const has=d=>!!d&&(['sl','bd','wk','q','m','st','en','wt','hr','nt'].some(k=>d[k]!==undefined)||Object.keys(d.s||{}).length>0);
+const has=d=>!!d&&(['sl','bd','wk','q','m','st','en','wt','ch','wa','ar','th','hr','nt'].some(k=>d[k]!==undefined)||Object.keys(d.s||{}).length>0);
 const supPct=(d,k)=>{if(!d||!d.s||!d.t)return null;return Math.min(1,Object.keys(d.s).length/d.t)};
 const nice=(k,o)=>parse(k).toLocaleDateString(undefined,o||{weekday:'short',month:'short',day:'numeric'});
 function work(k){const d=planOf(k),w=ymd(monOf(parse(k))),W=log.weeks[w]||{c:{},s:{}};return{d,n:d.items.filter((_,i)=>W.c[key(d,i)]).length,s:d.opt?'rest':status(w,d)}}
@@ -676,7 +687,7 @@ for(const i of['v-supplements'])$(i).addEventListener('click',e=>{const b=e.targ
 // ---- today ----
 document.querySelectorAll('[data-r]').forEach(g=>{g.innerHTML=[1,2,3,4,5].map(n=>`<button type="button" data-n="${n}" aria-pressed="false">${n}</button>`).join('');
   g.onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=g.dataset.r,n=+b.dataset.n;saveDay(cur,d=>{if(d[f]===n)delete d[f];else d[f]=n})}});
-const FIELDS={bd:'t-bd',wk:'t-wk',sl:'t-sl',m:'t-m',wt:'t-wt',hr:'t-hr',nt:'t-nt'};
+const FIELDS={bd:'t-bd',wk:'t-wk',sl:'t-sl',m:'t-m',wt:'t-wt',ch:'t-ch',wa:'t-wa',ar:'t-ar',th:'t-th',hr:'t-hr',nt:'t-nt'};
 const step=n=>{cur=ymd(addD(parse(cur),n));if(cur>TODAY)cur=TODAY;if(document.activeElement)document.activeElement.blur();today()};
 $('t-prev').onclick=()=>step(-1);$('t-next').onclick=()=>step(1);
 for(const f in FIELDS)$(FIELDS[f]).addEventListener('change',e=>{const v=e.target.value;saveDay(cur,d=>{if(v==='')delete d[f];else d[f]=v;
@@ -691,6 +702,7 @@ function today(){
   $('t-next').disabled=back===0;$('t-sub').textContent=nice(cur,{weekday:'long',month:'long',day:'numeric'});
   for(const f in FIELDS){const x=$(FIELDS[f]);if(x!==document.activeElement||f==='sl')x.value=d[f]??''}
   document.querySelectorAll('[data-r]').forEach(g=>[...g.children].forEach(b=>b.setAttribute('aria-pressed',d[g.dataset.r]===+b.dataset.n)));
+  for(const f of['wt','ch','wa','ar','th']){const k=Object.keys(days).filter(k=>k<cur&&days[k][f]!==undefined).sort().pop();$(FIELDS[f]).placeholder=k?'last '+days[k][f]:''}
   const tr=w.s==='rest'?'Rest':w.s==='done'?'Done':w.s==='skip'?'Skip':w.n+'/'+w.d.items.length;
   const C=[['Sleep',d.sl!==undefined?+d.sl.toFixed(1)+'h':'–',d.sl!==undefined,'#2459c9'],['Train',tr,w.s==='done'||w.s==='rest','#c92d21'],['Supps',tk+'/'+L.length,L.length>0&&tk===L.length,'#1d7a46'],['Mind',d.m?d.m+'m':'–',d.m>0,'#8a5b00'],['Stress',d.st||'–',!!d.st,'#5d5d5a']];
   put($('t-five'),C.map(c=>`<div class="${c[2]?'on':''}"${c[2]?` style="background:${c[3]}"`:''}><b>${c[1]}</b>${c[0]}</div>`).join(''));
@@ -731,6 +743,7 @@ function mind(){const n=streakM();$('m-sub').textContent=((days[TODAY]||{}).m||0
   $('m-go').textContent=tm?'End session':'Start';if(!tm)$('m-left').textContent=clock(dur*60);else if(!tick){tick=setInterval(beat,250);beat()}}
 
 // ---- trends ----
+const BODY={wt:['Weight','lb'],ch:['Chest','in'],wa:['Waist','in'],ar:['Upper arm','in'],th:['Thigh','in']};let bsel='wt';
 const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
 const f1=v=>v===null?'–':String(+v.toFixed(1));
 const span=(n,off)=>Array.from({length:n},(_,i)=>ymd(addD(now,-(off||0)-n+1+i)));
@@ -751,6 +764,16 @@ function trends(){
    +chart('Stress',d=>d.st,5,'var(--red)',0,v=>v.filter(x=>x<=2).length+' of '+v.length+' calm days (1–2)')
    +chart('Meditation',d=>d.m||undefined,0,'var(--gold)',10,v=>v.length+' of '+range+' days','10 min')
    +chart('Supplements taken',(d,k)=>{const p=supPct(d,k);return p===null?null:p*100},100,'var(--ok)',0,v=>Math.round(avg(v))+'% on logged days'));
+  // body page: latest value, change since the first entry, and one line chart at a time
+  const ent=f=>Object.keys(days).filter(k=>k<=TODAY&&days[k][f]!==undefined).sort().map(k=>[k,days[k][f]]),sg=x=>(x>0?'+':x<0?'−':'')+f1(Math.abs(x));
+  put($('b-stats'),Object.keys(BODY).map(f=>{const e=ent(f),[n,u]=BODY[f],l=e[e.length-1];return`<div class="st"><b>${l?f1(l[1])+' '+u:'–'}</b><span>${n.toLowerCase()}${e.length>1?`<br>${sg(l[1]-e[0][1])} ${u} since ${nice(e[0][0],{month:'short',day:'numeric'})}`:''}</span></div>`}).join(''));
+  put($('b-pick'),Object.keys(BODY).map(f=>`<button type="button" id="bp-${f}" data-f="${f}" aria-pressed="${f===bsel}">${BODY[f][0]}</button>`).join(''));
+  {const[n,u]=BODY[bsel],e=ent(bsel).filter(x=>x[0]>=A[0]),v=e.map(x=>x[1]);$('b-t').textContent=n;
+   if(!e.length){$('b-s').textContent='';put($('b-chart'),'<p class="note">No entries in this range yet. Add one in Today, under Body.</p>')}
+   else{let lo=Math.min(...v),hi=Math.max(...v);const pd=Math.max((hi-lo)*.15,bsel==='wt'?1:.25);lo-=pd;hi+=pd;const t0=+parse(A[0]),t1=+parse(TODAY),P=e.map(([k,y])=>[(2+(parse(k)-t0)/(t1-t0)*96).toFixed(2),((hi-y)/(hi-lo)*100).toFixed(2)]);
+    $('b-s').textContent=e.length>1?sg(v[v.length-1]-v[0])+' '+u+' in this range':'1 entry';
+    put($('b-chart'),`<div class="cx"><span>${f1(Math.max(...v))} ${u} high</span><span>${f1(Math.min(...v))} ${u} low</span></div><svg class="ln" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="${n}, ${e.length} entries, from ${f1(v[0])} to ${f1(v[v.length-1])} ${u}"><g fill="none" stroke="var(--blue)" stroke-linecap="round" stroke-linejoin="round"><path vector-effect="non-scaling-stroke" stroke-width="2.5" d="M${P.map(p=>p.join(' ')).join('L')}"/>${P.map(p=>`<path vector-effect="non-scaling-stroke" stroke-width="8" d="M${p.join(' ')}h.01"/>`).join('')}</g></svg><div class="cx"><span>${nice(A[0],{month:'short',day:'numeric'})}</span><span>Today</span></div>`)}}
+  put($('b-hist'),Object.keys(days).filter(k=>k<=TODAY&&Object.keys(BODY).some(f=>days[k][f]!==undefined)).sort().reverse().slice(0,14).map(k=>`<button type="button" class="hrow" data-k="${k}"><b>${nice(k,{month:'short',day:'numeric'})}</b><span>${Object.keys(BODY).filter(f=>days[k][f]!==undefined).map(f=>(f==='wt'?'':BODY[f][0].toLowerCase()+' ')+days[k][f]+' '+BODY[f][1]).join(' · ')}</span><span aria-hidden="true">›</span></button>`).join('')||'<p class="note">Your entries will show up here.</p>');
   // sleep page. Bedtimes are averaged from noon, so 11 PM and 1 AM average to midnight.
   const mins=t=>{const[h,m]=t.split(':');return+h*60+ +m},toT=m=>{m=((Math.round(m)%1440)+1440)%1440;return t12(pad(Math.floor(m/60))+':'+pad(m%60))};
   const bd=vals(A,d=>d.bd&&(mins(d.bd)+720)%1440),wu=vals(A,d=>d.wk&&(mins(d.wk)+720)%1440),hs=vals(A,d=>d.sl),q=vals(A,d=>d.q),ab=avg(bd);
@@ -769,14 +792,15 @@ function trends(){
   put($('r-ins'),P.map(([n,[a,b],t])=>`<li>${a.length>=NEED&&b.length>=NEED?t(avg(a),avg(b)):`${n}: needs ${NEED} days of each kind to compare (${Math.min(a.length,NEED)} and ${Math.min(b.length,NEED)} so far).`}</li>`).join(''));
   const H=[...new Set(K.concat(span(120).filter(k=>k>=firstW&&work(k).n)))].sort().reverse();
   $('r-more').hidden=H.length<=shown;
-  const txt=k=>{const d=days[k]||{},w=work(k),o=[];if(d.sl!==undefined)o.push(f1(d.sl)+' h sleep');if(w.s==='done')o.push('workout done');else if(w.s==='skip')o.push('workout skipped');else if(w.s!=='rest'&&w.n)o.push(w.n+'/'+w.d.items.length+' exercises');if(d.t&&d.s)o.push(Object.keys(d.s).length+'/'+d.t+' supps');if(d.m)o.push(d.m+' min mind');if(d.st)o.push('stress '+d.st);if(d.nt)o.push('“'+esc(d.nt)+'”');return o.join(' · ')||'Logged'};
+  const txt=k=>{const d=days[k]||{},w=work(k),o=[];if(d.sl!==undefined)o.push(f1(d.sl)+' h sleep');if(w.s==='done')o.push('workout done');else if(w.s==='skip')o.push('workout skipped');else if(w.s!=='rest'&&w.n)o.push(w.n+'/'+w.d.items.length+' exercises');if(d.t&&d.s)o.push(Object.keys(d.s).length+'/'+d.t+' supps');if(d.m)o.push(d.m+' min mind');if(d.st)o.push('stress '+d.st);if(d.wt)o.push(d.wt+' lb');if(d.nt)o.push('“'+esc(d.nt)+'”');return o.join(' · ')||'Logged'};
   put($('r-hist'),H.slice(0,shown).map(k=>`<button type="button" class="hrow" data-k="${k}"><b>${nice(k,{month:'short',day:'numeric'})}</b><span>${txt(k)}</span><span aria-hidden="true">›</span></button>`).join('')||'<p class="note">Your days will show up here once you log one.</p>');
 }
-const SEG={h:'k-health',s:'k-sleep',w:'k-work'};
+const SEG={h:'k-health',s:'k-sleep',b:'k-body',w:'k-work'};
 for(const k in SEG)$('k-'+k).onclick=()=>{for(const x in SEG){$(SEG[x]).hidden=x!==k;$('k-'+x).setAttribute('aria-pressed',x===k)}$('r-rng').hidden=k==='w'};
+$('b-pick').onclick=e=>{const b=e.target.closest('button');if(b){bsel=b.dataset.f;trends()}};
 $('r-rng').onclick=e=>{const b=e.target.closest('button');if(b){range=+b.dataset.n;trends()}};
 $('r-more').onclick=()=>{shown+=30;trends()};
-$('r-hist').onclick=$('z-hist').onclick=e=>{const b=e.target.closest('[data-k]');if(b){cur=b.dataset.k;try{history.replaceState(null,'','#today')}catch(_){}show('today',true)}};
+$('r-hist').onclick=$('z-hist').onclick=$('b-hist').onclick=e=>{const b=e.target.closest('[data-k]');if(b){cur=b.dataset.k;try{history.replaceState(null,'','#today')}catch(_){}show('today',true)}};
 hub=()=>{if(view==='today')today();else if(view==='supplements')supps();else if(view==='mind')mind();else if(view==='stats')trends()};
 if(tm&&!(tm.at>0&&tm.dur>0&&isD(tm.date)))setTm(null);
 if(tm)mind();

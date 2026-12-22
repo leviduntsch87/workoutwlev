@@ -4,11 +4,11 @@ A daily training and health app in a single web page. No build step and nothing 
 
 ## Tabs
 
-- **Today:** log sleep, supplements, meditation and stress, plus optional extras. Step back to fill in past days.
+- **Today:** log sleep, supplements, meditation, stress, weight and measurements, plus optional extras. Step back to fill in past days.
 - **Train:** five-day gym split with sprints, logged weights and a 52-week plan.
 - **Supps:** daily supplement checklist with steps and cautions.
 - **Mind:** paced breathing timer that adds minutes to the log.
-- **Stats:** health, sleep and workout numbers, charts and past days.
+- **Stats:** health, sleep, body and workout numbers, charts and past days.
 
 ## Where data is saved
 
